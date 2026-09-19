@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  --color-primary-bg: #FFFFFF;
+  --color-warm-bg: #FAF7F3;
+  --color-lavender: #AFA2B3;
+  --color-violet: #3D1E43;
+  --color-violet-hover: #2d1431;
+  --color-charcoal: #211B22;
+  --color-muted: #716A72;
+  --color-soft-border: #E6E0E6;
+}
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-warm: #FAF7F3;
+  --color-violet: #3D1E43;
+  --color-charcoal: #211B22;
+  --color-muted: #716A72;
+  --color-soft-border: #E6E0E6;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  color: #211B22;
+  background-color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #AFA2B3;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3D1E43;
+}
+
+/* Hero Section Editorial Transition & Slow Immersive Scale */
+.hero-section {
+  position: relative;
+  background-color: #FAF7F3;
+  background-image: 
+    radial-gradient(ellipse at 85% 35%, rgba(245, 239, 233, 0.85) 0%, transparent 65%),
+    linear-gradient(to right, #FAF7F3 0%, rgba(250, 247, 243, 0.96) 55%, rgba(245, 239, 233, 0.7) 100%);
+}
+
+.hero-image {
+  animation: heroSubtleScale 10s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  will-change: transform;
+  transform-origin: center center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+}
+
+.gallery-photo {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: high-quality;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+@keyframes heroSubtleScale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-hero-scale {
+  animation: heroSubtleScale 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Infinite Seamless Marquee Animations */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 38s linear infinite;
+  will-change: transform;
+}
+
+.pause-marquee-hover:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on horizontal scrolling strips (carousel thumbnails, filter rows) */
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+

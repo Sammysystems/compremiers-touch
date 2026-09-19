@@ -1,0 +1,6 @@
+{
+  "name": "Compremier's Touch | Luxury Bridal & Hair Artistry Studio",
+  "description": "Editorial hair artistry studio in Uyo, Akwa Ibom, Nigeria specializing in bespoke bridal hair styling, precision braids, wig revamping, and locs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
