@@ -54,7 +54,7 @@ export const CraftCarousel: React.FC<CraftCarouselProps> = ({ slides, onBook }) 
       <Carousel.ItemGroup>
         {slides.map((slide, index) => (
           <Carousel.Item key={slide.id} index={index}>
-            <div className="overflow-hidden rounded-t-[100px] rounded-b-xl aspect-4/5 max-h-[360px] mx-auto shadow-xs border border-[#E6E0E6] group bg-white">
+            <div className="overflow-hidden rounded-t-[100px] rounded-b-xl aspect-4/5 max-h-[320px] sm:max-h-[360px] mx-auto shadow-xs border border-[#E6E0E6] group bg-white">
               <ReplaceableImage
                 imageKey={slide.imageKey}
                 defaultSrc={slide.image}

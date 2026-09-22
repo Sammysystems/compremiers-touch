@@ -1,8 +1,10 @@
 import * as React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import Balancer from 'react-wrap-balancer';
-import { Star, Sparkles, ArrowRight } from 'lucide-react';
+import { Star, ArrowRight } from 'lucide-react';
 import { Cta } from './hero-10-utils/cta';
+import { Magnetic } from '../motion/Magnetic';
+import { LUX, DUR } from '../../lib/motion';
 
 // Brand hero shots live in src/assets/hero/ (e.g. hero-1.jpg, hero-2.jpg, hero-3.jpg).
 // When those files exist they win; otherwise the verified Unsplash fallback shows.
@@ -50,9 +52,9 @@ export const Hero10: React.FC<Hero10Props> = ({
     src: pickLocal(name) ?? images[idx],
     alt:
       [
-        "Bridal hairstyling by Compremier's Touch",
-        'Knotless braids by Compremier\'s Touch',
-        "Locs and natural hair by Compremier's Touch",
+        "Bridal bun with silver hairpiece by Compremier's Touch",
+        'French braids with beads by Compremier\'s Touch',
+        "Signature hair styling by Compremier's Touch",
       ][idx] ?? "Hair artistry by Compremier's Touch",
     hasImage: Boolean(pickLocal(name) ?? images[idx]),
   }));
@@ -63,6 +65,17 @@ export const Hero10: React.FC<Hero10Props> = ({
       count: '50+ Reviews',
       note: 'Verified reviews from Uyo & Lagos',
     };
+
+  const reduce = useReducedMotion();
+
+  const mask = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { y: '112%', opacity: 0 } as const,
+          animate: { y: '0%', opacity: 1 } as const,
+          transition: { duration: DUR.base, ease: LUX, delay } as const,
+        };
 
   return (
     <section
@@ -87,10 +100,17 @@ export const Hero10: React.FC<Hero10Props> = ({
               {eyebrow}
             </span>
 
-            <h1 className="font-serif text-[44px] leading-[1.04] sm:text-6xl lg:text-[70px] tracking-tight text-white font-bold">
-              {title}
-              <br />
-              <span className="italic text-[#E5B54F]">{highlight}</span>
+            <h1 className="font-serif text-[38px] leading-[1.04] sm:text-6xl lg:text-[70px] tracking-tight text-white font-bold">
+              <span className="block overflow-hidden pb-2">
+                <motion.span className="block" {...mask(0.12)}>
+                  {title}
+                </motion.span>
+              </span>
+              <span className="block overflow-hidden pb-3">
+                <motion.span className="block italic text-[#E5B54F]" {...mask(0.2)}>
+                  {highlight}
+                </motion.span>
+              </span>
             </h1>
 
             <div className="w-12 h-[2px] bg-[#E5B54F]" />
@@ -107,10 +127,12 @@ export const Hero10: React.FC<Hero10Props> = ({
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
               {primaryCta && (
-                <Cta variant="primary" onClick={primaryCta.onClick} ariaLabel={primaryCta.label}>
-                  {primaryCta.label}
-                  <ArrowRight />
-                </Cta>
+                <Magnetic>
+                  <Cta variant="primary" onClick={primaryCta.onClick} ariaLabel={primaryCta.label}>
+                    {primaryCta.label}
+                    <ArrowRight />
+                  </Cta>
+                </Magnetic>
               )}
               {secondaryCta && (
                 <Cta
@@ -138,20 +160,20 @@ export const Hero10: React.FC<Hero10Props> = ({
             )}
           </motion.div>
 
-          {/* Right: fan of three */}
+          {/* Right: stacked fan of three — faces kept in frame via per-card object-position */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
             className="relative w-full max-w-[520px] mx-auto"
           >
-            <div className="relative h-[520px] sm:h-[580px] lg:h-[640px]">
+            <div className="relative h-[400px] sm:h-[520px] lg:h-[640px]">
               {resolved[0]?.hasImage && (
                 <div className="absolute left-0 top-0 w-[62%] h-[68%] overflow-hidden rounded-2xl border border-[#E5B54F]/30 shadow-2xl">
                   <img
                     src={resolved[0].src}
                     alt={resolved[0].alt}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
               )}
@@ -160,7 +182,7 @@ export const Hero10: React.FC<Hero10Props> = ({
                   <img
                     src={resolved[1].src}
                     alt={resolved[1].alt}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
               )}
@@ -169,13 +191,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                   <img
                     src={resolved[2].src}
                     alt={resolved[2].alt}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-[center_28%]"
                   />
                 </div>
               )}
 
               <div className="absolute bottom-5 right-4 z-20 bg-white text-[#3D1E43] px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-xl flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#E5B54F]" />
                 <span>Bridal · Braids · Wigs · Locs</span>
               </div>
             </div>

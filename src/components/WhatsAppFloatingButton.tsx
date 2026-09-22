@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { BUSINESS_INFO } from '../data/brandData';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { WhatsAppIcon } from './Icons';
 
 export const WhatsAppFloatingButton: React.FC = () => {
   const [showTooltip, setShowTooltip] = useState(false);
@@ -35,6 +36,13 @@ export const WhatsAppFloatingButton: React.FC = () => {
       </AnimatePresence>
 
       <div className="relative">
+        <motion.span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-full bg-[#25D366]/35"
+          initial={{ scale: 1, opacity: 0.6 }}
+          animate={{ scale: 1.55, opacity: 0 }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+        />
         <motion.a
           id="floating-whatsapp-btn"
           href={BUSINESS_INFO.whatsappUrl}
@@ -48,7 +56,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
           aria-label="Chat with Compremier's Touch on WhatsApp"
           title="Message Compremier's Touch on WhatsApp"
         >
-          <MessageCircle className="w-7 h-7 fill-white text-transparent" />
+          <WhatsAppIcon className="w-6 h-6" />
         </motion.a>
       </div>
     </div>

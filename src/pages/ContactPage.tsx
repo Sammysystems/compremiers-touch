@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { PageId } from '../types';
 import { BUSINESS_INFO } from '../data/brandData';
-import { MapPin, Phone, Clock, MessageSquare, CheckCircle2, ArrowRight, Calendar, ShieldCheck, Mail } from 'lucide-react';
+import { MapPin, Phone, Clock, ArrowRight, Calendar } from 'lucide-react';
+import { BrandCheckIcon, WhatsAppIcon } from '../components/Icons';
+import { Reveal } from '../components/motion/Reveal';
 
 interface ContactPageProps {
   onNavigate: (page: PageId) => void;
@@ -26,6 +28,8 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
     }. ${message ? `Note: ${message}` : ''}`
   )}`;
 
+  const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(BUSINESS_INFO.address)}&output=embed`;
+
   return (
     <div className="w-full">
       {/* ============================================================ */}
@@ -33,7 +37,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       {/* ============================================================ */}
       <section className="w-full bg-[#F4EFEA] pt-32 sm:pt-36 pb-16 sm:pb-20 border-b border-[#E4DCD3]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 text-left">
-          <div className="max-w-3xl space-y-4">
+          <Reveal className="max-w-3xl space-y-4">
             <span className="text-[11px] uppercase tracking-[0.24em] text-[#3D1E43] font-bold block">
               STUDIO CONCIERGE · APPOINTMENTS & INQUIRIES
             </span>
@@ -43,18 +47,20 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             <p className="text-base sm:text-lg text-[#615963] leading-relaxed font-medium">
               Send your look, your date and your budget. Comfort confirms availability, price and a deposit within hours, so you book with zero guesswork.
             </p>
-          </div>
+          </Reveal>
 
           {/* 3 Concierge Quick Channels */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 pt-10">
             {/* Option 1: WhatsApp Priority */}
-            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)]">
+            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)] group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_rgba(61,30,67,0.12)] hover:border-[#3D1E43]/30">
               <span className="text-[10px] uppercase tracking-wider text-[#25D366] font-bold block">
                 FASTEST RESPONSE
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
                 <span>WhatsApp Direct</span>
-                <MessageSquare className="w-4 h-4 text-[#25D366]" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/10 border border-[#25D366]/25 transition-transform duration-300 group-hover:scale-110">
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
                 Send your hair reference photos or ask quick questions about availability.
@@ -73,13 +79,15 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             </div>
 
             {/* Option 2: Direct Phone Call */}
-            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)]">
+            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)] group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_rgba(61,30,67,0.12)] hover:border-[#3D1E43]/30">
               <span className="text-[10px] uppercase tracking-wider text-[#3D1E43] font-bold block">
                 DIRECT VOICE
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
                 <span>Call Studio Line</span>
-                <Phone className="w-4 h-4 text-[#3D1E43]" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#3D1E43]/10 border border-[#3D1E43]/20 transition-transform duration-300 group-hover:scale-110">
+                  <Phone className="w-4 h-4 text-[#3D1E43]" />
+                </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
                 Speak with Comfort directly between 8:00 AM and 7:00 PM.
@@ -96,13 +104,15 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
             </div>
 
             {/* Option 3: Physical Studio */}
-            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)]">
+            <div className="bg-white p-6 rounded-2xl border border-[#DDD3C9] text-left space-y-2 shadow-[0_4px_20px_-4px_rgba(61,30,67,0.04)] group transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_32px_-10px_rgba(61,30,67,0.12)] hover:border-[#3D1E43]/30">
               <span className="text-[10px] uppercase tracking-wider text-[#716A72] font-bold block">
                 VISIT THE STUDIO
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
                 <span>Uyo Location</span>
-                <MapPin className="w-4 h-4 text-[#3D1E43]" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#716A72]/10 border border-[#716A72]/20 transition-transform duration-300 group-hover:scale-110">
+                  <MapPin className="w-4 h-4 text-[#3D1E43]" />
+                </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
                 {BUSINESS_INFO.address}, Uyo. Dedicated client parking available.
@@ -236,7 +246,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   /* Success State */
                   <div className="py-10 text-center space-y-5">
                     <div className="w-16 h-16 rounded-full bg-[#F6EFF4] border border-[#E3D3E0] flex items-center justify-center mx-auto text-[#3D1E43]">
-                      <CheckCircle2 className="w-8 h-8 text-[#3D1E43]" />
+                      <BrandCheckIcon className="w-8 h-8 text-[#3D1E43]" />
                     </div>
 
                     <h3 className="font-serif text-3xl font-normal text-[#211B22]">
@@ -255,7 +265,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 bg-[#25D366] text-white text-xs font-semibold px-6 py-3.5 rounded-full hover:bg-[#20bd5a] transition-colors"
                       >
-                        <MessageSquare className="w-4 h-4" />
+                        <WhatsAppIcon className="w-4 h-4" />
                         <span>Confirm Instant on WhatsApp</span>
                       </a>
 
@@ -284,7 +294,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
                 <div className="space-y-5 text-sm">
                   <div className="flex items-start gap-3.5">
-                    <MapPin className="w-5 h-5 text-[#D8C5DC] shrink-0 mt-0.5" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 shrink-0">
+                      <MapPin className="w-5 h-5 text-[#D8C5DC]" />
+                    </span>
                     <div>
                       <p className="font-serif text-base font-normal text-white">{BUSINESS_INFO.address}</p>
                       <p className="text-xs text-[#C4B5C8] mt-0.5">Uyo 520103, Akwa Ibom State, Nigeria</p>
@@ -292,7 +304,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <Phone className="w-5 h-5 text-[#D8C5DC] shrink-0" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 shrink-0">
+                      <Phone className="w-5 h-5 text-[#D8C5DC]" />
+                    </span>
                     <div>
                       <a href={BUSINESS_INFO.phoneTel} className="font-serif text-base font-normal text-white hover:text-[#D8C5DC]">
                         {BUSINESS_INFO.phone}
@@ -302,7 +316,9 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                   </div>
 
                   <div className="flex items-center gap-3.5">
-                    <Clock className="w-5 h-5 text-[#D8C5DC] shrink-0" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 shrink-0">
+                      <Clock className="w-5 h-5 text-[#D8C5DC]" />
+                    </span>
                     <div>
                       <p className="font-serif text-base font-normal text-white">{BUSINESS_INFO.todayStatus}</p>
                       <p className="text-xs text-[#C4B5C8]">{BUSINESS_INFO.hours}</p>
@@ -325,6 +341,16 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 <p className="text-xs text-[#716A72] leading-relaxed">
                   Located off Aka Road on 6 Effiong Ukpong Street, Uyo. Secure street-level parking is provided directly in front of the studio suite.
                 </p>
+                <div className="overflow-hidden rounded-xl border border-[#E8E1D9]">
+                  <iframe
+                    title="Compremier's Touch on Google Maps"
+                    src={mapsEmbedUrl}
+                    className="w-full h-52 sm:h-60 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                </div>
                 <div className="pt-1">
                   <a
                     href={`https://maps.google.com/?q=${encodeURIComponent(BUSINESS_INFO.address)}`}

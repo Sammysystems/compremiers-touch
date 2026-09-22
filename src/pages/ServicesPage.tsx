@@ -3,8 +3,10 @@ import { motion } from 'motion/react';
 import { PageId } from '../types';
 import { SERVICES_LIST, BUSINESS_INFO, IMAGES } from '../data/brandData';
 import { ServicePriceMenu } from '../components/ServicePriceMenu';
-import { Sparkles, CheckCircle2, Clock, ArrowRight, MessageSquare, Phone } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import { ReplaceableImage } from '../components/ReplaceableImage';
+import { BrandCheckIcon, WhatsAppIcon } from '../components/Icons';
+import { Reveal } from '../components/motion/Reveal';
 
 interface ServicesPageProps {
   onNavigate: (page: PageId) => void;
@@ -17,7 +19,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
       {/* Page Hero Header: Warm Sand / Cashmere (#F4EFEA) */}
       <section className="w-full bg-[#F4EFEA] pt-32 sm:pt-36 pb-16 sm:pb-20 border-b border-[#E4DCD3] text-left">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="max-w-3xl space-y-5">
+          <Reveal className="max-w-3xl space-y-5">
             <span className="text-[11px] uppercase tracking-[0.24em] text-[#3D1E43] font-bold block">
               SERVICES & CRAFT DISCIPLINES
             </span>
@@ -39,7 +41,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                 VIP Home Service & Bridal Travel
               </span>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -129,7 +131,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                   <ul className="space-y-2 text-xs sm:text-sm text-[#211B22]">
                     {service.details.map((detail, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
+                        <BrandCheckIcon className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
                         <span className="text-[#716A72]">{detail}</span>
                       </li>
                     ))}
@@ -166,7 +168,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                       className="p-3 bg-[#FAF7F3] border border-[#E6E0E6] hover:border-[#3D1E43] rounded-full text-[#211B22] hover:text-[#3D1E43] transition-colors"
                       title="Enquire on WhatsApp"
                     >
-                      <MessageSquare className="w-4 h-4 text-[#25D366]" />
+                      <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                     </a>
                   </div>
                 </div>
@@ -207,7 +209,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#211B22] hover:text-[#3D1E43] px-4 py-3"
             >
-              <MessageSquare className="w-4 h-4 text-[#25D366]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>Direct WhatsApp Discussion</span>
             </a>
           </div>

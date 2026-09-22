@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { BUSINESS_INFO, OFFICIAL_PRICE_LIST } from '../data/brandData';
-import { X, Calendar, Clock, Sparkles, CheckCircle2, MessageSquare } from 'lucide-react';
+import { X, Calendar, Clock } from 'lucide-react';
+import { motion } from 'motion/react';
+import { BrandCheckIcon, WhatsAppIcon } from './Icons';
 
 interface BookingModalProps {
-  isOpen: boolean;
   onClose: () => void;
   preselectedService?: string;
 }
 
 export const BookingModal: React.FC<BookingModalProps> = ({
-  isOpen,
   onClose,
   preselectedService = 'Bespoke Bridal Hair Styling'
 }) => {
@@ -26,9 +26,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       setService(preselectedService);
     }
   }, [preselectedService]);
-
-
-  if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,13 +45,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   )}`;
 
   return (
-    <div
+    <motion.div
       id="booking-modal-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
-      <div
+      <motion.div
         id="booking-modal-card"
+        initial={{ opacity: 0, y: 24, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 12, scale: 0.98 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className="bg-white rounded-2xl w-full max-w-xl p-6 sm:p-8 shadow-2xl border border-[#E6E0E6] relative my-8"
         onClick={(e) => e.stopPropagation()}
       >
@@ -276,7 +281,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         ) : (
           <div className="text-center py-6 space-y-4">
             <div className="w-16 h-16 rounded-full bg-[#FAF7F3] border border-[#E6E0E6] flex items-center justify-center mx-auto text-[#3D1E43]">
-              <CheckCircle2 className="w-8 h-8 text-[#3D1E43]" />
+              <BrandCheckIcon className="w-8 h-8 text-[#3D1E43]" />
             </div>
 
             <h4 className="font-serif text-2xl text-[#211B22] font-semibold">
@@ -295,7 +300,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] text-white text-xs font-semibold px-6 py-3 rounded-full hover:bg-[#20bd5a] transition-colors"
               >
-                <MessageSquare className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>Confirm on WhatsApp Now</span>
               </a>
 
@@ -308,7 +313,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };

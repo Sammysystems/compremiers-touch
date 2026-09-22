@@ -1,17 +1,56 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { PageId } from '../types';
-import { BUSINESS_INFO, IMAGES, REVIEWS, PROCESS_STEPS } from '../data/brandData';
+import { BUSINESS_INFO, IMAGES, localShot, REVIEWS, PROCESS_STEPS } from '../data/brandData';
 import { FAQAccordion } from '../components/FAQAccordion';
 import { ReplaceableImage } from '../components/ReplaceableImage';
 import { Hero10 } from '../components/ui/hero-10';
 import { WorkCarousel, type WorkSlide } from '../components/ui/work-carousel';
 import { CraftCarousel, type CraftSlide } from '../components/ui/craft-carousel';
-import { Star, ArrowRight, MapPin, Phone, Clock, Sparkles, CheckCircle2, MessageSquare, ShieldCheck, Heart, Calendar, Scissors, Flower2, Award } from 'lucide-react';
+import { Star, ArrowRight, MapPin, Phone } from 'lucide-react';
+import { Reveal } from '../components/motion/Reveal';
+import {
+  CombIcon,
+  TiaraIcon,
+  WigIcon,
+  MirrorIcon,
+  WhatsAppIcon,
+  GoogleGIcon,
+} from '../components/Icons';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onOpenBooking: (serviceName?: string) => void;
+}
+
+// Brand craft shots in src/assets/craft/ (craft-bridal.jpg, craft-braids.jpg,
+// craft-wigs.jpg, craft-locs.jpg) win over the stock Unsplash fallback.
+const localCraftShots = import.meta.glob('/src/assets/craft/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+function pickLocalCraft(id: string): string | undefined {
+  const wanted = `craft-${id}.jpg`.toLowerCase();
+  const hit = Object.keys(localCraftShots).find(
+    (path) => path.split('/').pop()?.toLowerCase() === wanted
+  );
+  return hit ? (localCraftShots[hit] as string) : undefined;
+}
+
+// Brand work shots in src/assets/work/ (work-3.jpg … work-6.jpg; work-1/work-2
+// slot in later) win over the stock Unsplash fallback in the Work carousel.
+const localWorkShots = import.meta.glob('/src/assets/work/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+function pickLocalWork(n: number): string | undefined {
+  const wanted = `work-${n}.jpg`.toLowerCase();
+  const hit = Object.keys(localWorkShots).find(
+    (path) => path.split('/').pop()?.toLowerCase() === wanted
+  );
+  return hit ? (localWorkShots[hit] as string) : undefined;
 }
 
 // Revert to the previous full-bleed editorial hero by flipping this flag.
@@ -49,7 +88,7 @@ const CRAFT_SERVICES = [
     title: 'Bridal Artistry',
     price: '₦50,000',
     description: 'Sculpted ceremony updos, bridal trial session & all-day support.',
-    image: IMAGES.bridalPrimary,
+    image: pickLocalCraft('bridal') ?? IMAGES.bridalPrimary,
     imageKey: 'craft-bridal',
     bookingService: 'Bespoke Bridal Hair Styling',
     btnLabel: 'Reserve Session',
@@ -59,7 +98,7 @@ const CRAFT_SERVICES = [
     title: 'Knotless Braids',
     price: 'from ₦8,000',
     description: 'Tension-free knotless, regular long braids & bohemian micro twists.',
-    image: IMAGES.braidsPrimary,
+    image: pickLocalCraft('braids') ?? IMAGES.braidsPrimary,
     imageKey: 'craft-braids',
     bookingService: 'Knotless Braids',
     btnLabel: 'Book Braids',
@@ -69,7 +108,7 @@ const CRAFT_SERVICES = [
     title: 'Wig Revamp',
     price: '₦8,000',
     description: 'Clarifying wash, deep fiber conditioning & silk-finish restyle.',
-    image: IMAGES.wigSilkMelt,
+    image: pickLocalCraft('wigs') ?? IMAGES.wigSilkMelt,
     imageKey: 'craft-wigs',
     bookingService: 'Wig Revamp & Restoration',
     btnLabel: 'Book Revamp',
@@ -79,7 +118,7 @@ const CRAFT_SERVICES = [
     title: 'Beginners Locs',
     price: '₦20,000',
     description: 'Precision grid parting, coil foundation & botanical scalp care.',
-    image: IMAGES.locsPrimary,
+    image: pickLocalCraft('locs') ?? IMAGES.locsPrimary,
     imageKey: 'craft-locs',
     bookingService: 'Beginners Locs (Starter Locs)',
     btnLabel: 'Start Locs',
@@ -92,29 +131,43 @@ const WORK_SLIDES: WorkSlide[] = [
     id: 'work-bridal',
     title: 'Regal Ceremony Hair',
     tag: 'Signature Bridal',
-    image: IMAGES.bridalSecondary,
+    image: pickLocalWork(3) ?? IMAGES.bridalSecondary,
     imageKey: 'home_portfolio_dominant',
   },
   {
     id: 'work-braids',
     title: 'Fine-Grid Knotless Braids',
     tag: 'Knotless Parting',
-    image: IMAGES.braidsKnotless,
+    image: pickLocalWork(4) ?? IMAGES.braidsKnotless,
     imageKey: 'home_portfolio_braids',
   },
   {
     id: 'work-wig',
     title: 'Restored Lace Frontal Wig',
     tag: 'Wig Restored',
-    image: IMAGES.wigAfter,
+    image: pickLocalWork(5) ?? IMAGES.wigAfter,
     imageKey: 'home_portfolio_wig',
   },
   {
     id: 'work-locs',
     title: 'Organic Loc Maintenance',
     tag: 'Loc Care',
-    image: IMAGES.locsDetailed,
+    image: pickLocalWork(6) ?? IMAGES.locsDetailed,
     imageKey: 'home_portfolio_locs',
+  },
+  {
+    id: 'work-showcase-1',
+    title: 'Compremier Work Showcase',
+    tag: 'Studio Craft',
+    image: pickLocalWork(7) ?? IMAGES.salonCraft,
+    imageKey: 'home_portfolio_extra_1',
+  },
+  {
+    id: 'work-showcase-2',
+    title: 'Compremier Work Showcase',
+    tag: 'Studio Craft',
+    image: pickLocalWork(8) ?? IMAGES.studioAtmosphere,
+    imageKey: 'home_portfolio_extra_2',
   },
 ];
 
@@ -133,28 +186,28 @@ const CRAFT_SLIDES: CraftSlide[] = CRAFT_SERVICES.map((craft) => ({
 const TRUST_VALUES = [
   {
     id: 'care',
-    icon: Flower2,
+    icon: CombIcon,
     title: 'Personalized Care',
     description: 'Consultation, honest advice, and aftercare instructions are built into every appointment.',
     border: 'sm:border-r border-[#E6E0E6] sm:pr-6',
   },
   {
     id: 'bridal',
-    icon: Sparkles,
+    icon: TiaraIcon,
     title: 'Bridal & Event Styling',
     description: 'Bridal trials before the date, secure veil & tiara placement, all-day touch-ups.',
     border: 'lg:border-r border-[#E6E0E6] lg:pr-6',
   },
   {
     id: 'wigs',
-    icon: Heart,
+    icon: WigIcon,
     title: 'Wig Revamp & Restoration',
     description: 'Careful restoration, styling and custom installation.',
     border: 'sm:border-r border-[#E6E0E6] sm:pr-6',
   },
   {
     id: 'studio',
-    icon: Clock,
+    icon: MirrorIcon,
     title: 'Private Studio Experience',
     description: 'One chair at a time, no competing loudspeakers, and a standby generator that keeps appointments running.',
     border: '',
@@ -191,7 +244,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
           <ReplaceableImage
             imageKey="home_hero_image"
-            defaultSrc="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=95"
+            defaultSrc={localShot('hero-1.jpg') ?? "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=95"}
             badgeLabel="Hero Portrait"
             containerClassName="w-full h-full"
             className="w-full h-full object-cover object-[58%_center] lg:object-[62%_center] animate-hero-scale"
@@ -327,7 +380,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   variants={cardFadeInVariants}
                   className={`space-y-2 text-left group cursor-default p-3 -m-1 sm:p-2 sm:-m-2 rounded-xl transition-all duration-300 hover:bg-[#FAF7F3]/70 ${val.border}`}
                 >
-                  <IconComp className="w-5 h-5 text-[#3D1E43] transition-transform duration-300 group-hover:scale-115 group-hover:rotate-6" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FAF7F3] border border-[#E6E0E6] text-[#3D1E43] transition-all duration-300 group-hover:bg-[#3D1E43] group-hover:text-white group-hover:border-[#3D1E43] group-hover:scale-110">
+                    <IconComp className="w-5 h-5" />
+                  </div>
                   <h3 className="font-serif text-lg font-bold text-[#211B22] group-hover:text-[#3D1E43] transition-colors">
                     {val.title}
                   </h3>
@@ -348,7 +403,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-14 items-start">
             {/* Left Header Column */}
-            <div className="md:col-span-12 lg:col-span-3 space-y-4 text-left">
+            <Reveal className="md:col-span-12 lg:col-span-3 space-y-4 text-left">
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#3D1E43] font-bold block">
                 OUR CRAFT
               </span>
@@ -368,15 +423,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300" />
                 </button>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right: Arched Craft Carousel (single slide + dots) */}
-            <div className="md:col-span-12 lg:col-span-9">
+            <Reveal delay={0.1} className="md:col-span-12 lg:col-span-9">
               <CraftCarousel
                 slides={CRAFT_SLIDES}
                 onBook={(serviceName) => onOpenBooking(serviceName)}
               />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -418,7 +473,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="md:col-span-6 lg:col-span-6 relative min-h-[320px] md:min-h-full">
               <ReplaceableImage
                 imageKey="home_brand_story"
-                defaultSrc={IMAGES.lifestyleStillLife}
+                defaultSrc={localShot('work-6.jpg') ?? IMAGES.lifestyleStillLife}
                 badgeLabel="Brand Story Photo"
                 alt="Studio atmosphere still life"
                 containerClassName="w-full h-full"
@@ -437,14 +492,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section id="portfolio-moment-section" className="py-20 lg:py-28 bg-white">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 lg:mb-16 text-left">
-            <div className="space-y-2">
+            <Reveal className="space-y-2">
               <span className="text-[11px] uppercase tracking-[0.2em] text-[#3D1E43] font-bold block">
                 THE WORK
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#211B22] font-normal leading-tight">
                 Hair Worth Looking At Twice.
               </h2>
-            </div>
+            </Reveal>
 
             <button
               id="portfolio-view-gallery-btn"
@@ -467,7 +522,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section id="reviews-section" className="py-20 lg:py-24 bg-[#FAF7F3] border-y border-[#E6E0E6] overflow-hidden">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 mb-10">
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 text-left">
-            <div>
+            <Reveal>
               <div className="flex items-center gap-2 mb-2">
                 <div className="flex text-amber-500">
                   {[...Array(5)].map((_, i) => (
@@ -484,11 +539,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h2 className="font-serif text-3xl sm:text-4xl text-[#211B22] font-normal">
                 What Clients Say
               </h2>
-            </div>
+            </Reveal>
 
             <div className="flex items-center gap-2.5 flex-wrap">
               <div className="text-xs uppercase tracking-wider text-[#716A72] hidden md:flex items-center gap-1.5 font-medium bg-white px-3 py-1.5 rounded-full border border-[#E6E0E6]">
-                <ShieldCheck className="w-4 h-4 text-[#3D1E43]" />
+                <GoogleGIcon className="w-4 h-4" />
                 <span>Verified Google Reviews</span>
               </div>
             </div>
@@ -556,9 +611,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 8. STUDIO / BOOKING MOMENT (MODELED FROM VISUAL REFERENCE)   */}
       {/* ============================================================ */}
       <section id="studio-booking-moment" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-        {/* Subtle Botanical Watermark on the Right */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/4 pointer-events-none opacity-5">
-          <Flower2 className="w-96 h-96 text-[#3D1E43]" />
+        {/* Ornament Divider Accent */}
+        <div className="absolute right-6 top-10 hidden lg:flex items-center gap-3 opacity-70 pointer-events-none">
+          <span className="w-10 h-px bg-[#E5B54F]" />
+          <span className="w-1.5 h-1.5 rotate-45 bg-[#E5B54F]" />
+          <span className="w-10 h-px bg-[#E5B54F]" />
         </div>
 
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
@@ -568,7 +625,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="overflow-hidden rounded-[36px] aspect-4/3 shadow-sm border border-[#E6E0E6] group">
                 <ReplaceableImage
                   imageKey="home_studio_interior"
-                  defaultSrc={IMAGES.salonInteriorArch}
+                  defaultSrc={localShot('flyer.jpg') ?? IMAGES.salonInteriorArch}
                   badgeLabel="Studio Interior Photo"
                   alt="Compremier's Touch Studio Interior"
                   containerClassName="w-full h-full"
@@ -604,7 +661,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   rel="noopener noreferrer"
                   className="bg-transparent hover:bg-[#FAF7F3] text-[#211B22] hover:text-[#25D366] border border-[#E6E0E6] hover:border-[#25D366]/60 text-xs sm:text-sm font-semibold tracking-wider uppercase px-7 py-4 rounded-full transition-all duration-300 cursor-pointer text-center inline-flex items-center justify-center gap-2 hover:-translate-y-0.5 shadow-2xs group"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#25D366] group-hover:scale-115 transition-transform" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-115 transition-transform" />
                   <span>WhatsApp Us</span>
                 </a>
               </div>

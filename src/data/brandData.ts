@@ -64,6 +64,21 @@ export const IMAGES = {
   avatar3: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=240&h=240&q=90"
 };
 
+// Local-first brand photography: any real brand image under src/assets/ matching
+// the requested filename wins over the stock Unsplash fallback (services, gallery).
+const localShots = import.meta.glob('/src/assets/*/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+}) as Record<string, string>;
+
+export function localShot(name: string): string | undefined {
+  const wanted = name.toLowerCase();
+  const hit = Object.keys(localShots).find(
+    (path) => path.split('/').pop()?.toLowerCase() === wanted
+  );
+  return hit ? (localShots[hit] as string) : undefined;
+}
+
 export const REVIEWS: ReviewItem[] = [
   {
     id: "rev-1",
@@ -143,7 +158,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "3 – 4 Hours",
     pricingNote: "Enquire for a bridal quote",
-    imageUrl: IMAGES.bridalPrimary,
+    imageUrl: localShot('craft-bridal.jpg') ?? IMAGES.bridalPrimary,
     featured: true
   },
   {
@@ -161,7 +176,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "4 – 6 Hours",
     pricingNote: "Enquire for pricing & length options",
-    imageUrl: IMAGES.braidsPrimary,
+    imageUrl: localShot('craft-braids.jpg') ?? IMAGES.braidsPrimary,
     featured: false
   },
   {
@@ -179,7 +194,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "1 – 2 Days (Revamp) / 90 Mins (Install)",
     pricingNote: "Enquire for revamping tiers & install",
-    imageUrl: IMAGES.wigSilkMelt,
+    imageUrl: localShot('craft-wigs.jpg') ?? IMAGES.wigSilkMelt,
     featured: false
   },
   {
@@ -197,7 +212,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "2 – 3.5 Hours",
     pricingNote: "Enquire for consultation & retwist quote",
-    imageUrl: IMAGES.locsPrimary,
+    imageUrl: localShot('craft-locs.jpg') ?? IMAGES.locsPrimary,
     featured: false
   },
   {
@@ -215,7 +230,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "60 – 90 Mins",
     pricingNote: "Enquire for treatment plans",
-    imageUrl: IMAGES.handsCraft,
+    imageUrl: localShot('craft-care.jpg') ?? IMAGES.handsCraft,
     featured: false
   },
   {
@@ -232,7 +247,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     ],
     duration: "Flexible",
     pricingNote: "Custom quote upon request",
-    imageUrl: IMAGES.salonCraft,
+    imageUrl: localShot('craft-addons.jpg') ?? IMAGES.salonCraft,
     featured: false
   }
 ];
@@ -243,7 +258,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Editorial Bridal Veil & Ceremony Hair",
     category: "bridal",
     categoryLabel: "Bridal",
-    imageUrl: "https://images.unsplash.com/photo-1707192323284-9a39208ff20d?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('hero-1.jpg') ?? "https://images.unsplash.com/photo-1707192323284-9a39208ff20d?auto=format&fit=crop&w=1400&q=95",
     description: "Regal bridal styling designed for an Akwa Ibom white wedding ceremony.",
     aspectRatio: "tall"
   },
@@ -252,7 +267,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Waist-Length Knotless Braids with Fine Parting",
     category: "braids",
     categoryLabel: "Braids",
-    imageUrl: "https://images.unsplash.com/photo-1644152993066-9b9ee687930d?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('craft-braids.jpg') ?? "https://images.unsplash.com/photo-1644152993066-9b9ee687930d?auto=format&fit=crop&w=1400&q=95",
     description: "Tension-free knotless braids with pristine grid parts and curled ends.",
     aspectRatio: "wide"
   },
@@ -261,7 +276,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Bone Straight Wig Revamp & HD Lace Melt",
     category: "wigs",
     categoryLabel: "Wigs",
-    imageUrl: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('craft-wigs.jpg') ?? "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1400&q=95",
     description: "Restored human hair frontal wig treated with silk protein and melted lace.",
     aspectRatio: "tall"
   },
@@ -270,7 +285,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Refined Interlocked Locs Up-Do",
     category: "locs",
     categoryLabel: "Locs",
-    imageUrl: "https://images.unsplash.com/photo-1755705098259-172041d16a1a?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('craft-locs.jpg') ?? "https://images.unsplash.com/photo-1755705098259-172041d16a1a?auto=format&fit=crop&w=1400&q=95",
     description: "Neat retwist and architectural barrel rolls for a formal evening event.",
     aspectRatio: "square"
   },
@@ -279,7 +294,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Traditional Nigerian Bridal Hair Artistry",
     category: "bridal",
     categoryLabel: "Bridal",
-    imageUrl: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-3.jpg') ?? "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=95",
     description: "Intricately detailed bridal styling complementary to traditional coral beads.",
     aspectRatio: "square"
   },
@@ -288,7 +303,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Goddess Bohemian Braids with Human Hair Curls",
     category: "braids",
     categoryLabel: "Braids",
-    imageUrl: "https://images.unsplash.com/photo-1726775027541-74bab6fd04fa?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-4.jpg') ?? "https://images.unsplash.com/photo-1726775027541-74bab6fd04fa?auto=format&fit=crop&w=1400&q=95",
     description: "Airy, soft goddess braids with lightweight curls and natural bounce.",
     aspectRatio: "tall"
   },
@@ -297,7 +312,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Revamped Bob Lace Frontal Transformation",
     category: "wigs",
     categoryLabel: "Wigs",
-    imageUrl: "https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-5.jpg') ?? "https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=1400&q=95",
     description: "Reshaped and trimmed asymmetrical bob wig with bleached knots.",
     aspectRatio: "wide"
   },
@@ -306,7 +321,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Natural Textured Loc Retwist & Crown Detail",
     category: "locs",
     categoryLabel: "Locs",
-    imageUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-6.jpg') ?? "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1400&q=95",
     description: "Clean scalp lines and healthy, nourished locs with organic oils.",
     aspectRatio: "tall"
   },
@@ -315,7 +330,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Editorial Bridal Veil Placement",
     category: "bridal",
     categoryLabel: "Bridal",
-    imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('hero-3.jpg') ?? "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=95",
     description: "Secure veil attachment on sculpted hair, with a hair vine option for bridal movement.",
     aspectRatio: "wide"
   },
@@ -324,7 +339,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "French Curls & Bohemian Goddess Styling",
     category: "braids",
     categoryLabel: "Braids",
-    imageUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-7.jpg') ?? "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1400&q=95",
     description: "Silky, lightweight curls with natural root graduation and parting symmetry.",
     aspectRatio: "tall"
   },
@@ -333,7 +348,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Luxury Silk Press & High-Gloss Finish",
     category: "wigs",
     categoryLabel: "Wigs",
-    imageUrl: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('work-8.jpg') ?? "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1400&q=95",
     description: "Precision thermal smoothing with natural movement and split-end sealing.",
     aspectRatio: "tall"
   },
@@ -342,7 +357,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Sculpted Natural Loc Barrel Twist",
     category: "locs",
     categoryLabel: "Locs",
-    imageUrl: "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=1400&q=95",
+    imageUrl: localShot('hero-2.jpg') ?? "https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=1400&q=95",
     description: "Neat, tension-controlled interlocking and natural hair nourishment.",
     aspectRatio: "square"
   }

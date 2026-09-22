@@ -1,7 +1,17 @@
 import React from 'react';
 import { OFFICIAL_PRICE_LIST } from '../data/brandData';
 import { PriceListItem } from '../types';
-import { MessageSquare, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  WhatsAppIcon,
+  BraidWeaveIcon,
+  CornrowIcon,
+  WigIcon,
+  LocSpiralIcon,
+  TiaraIcon,
+  HairCareDropIcon,
+  ShimmerStarIcon,
+} from './Icons';
 
 interface ServicePriceMenuProps {
   onOpenBooking: (serviceName?: string) => void;
@@ -20,14 +30,14 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
   };
 
   // Structured salon menu sections
-  const sections: { title: string; number: string; category: PriceListItem['category'] }[] = [
-    { number: '01', title: 'Braids & Twist Artistry', category: 'braids' },
-    { number: '02', title: 'Ghana Weaving & Scalp Cornrows', category: 'weaving' },
-    { number: '03', title: 'Wig Revamp & Construction', category: 'wigs' },
-    { number: '04', title: 'Natural Hair, Locs & Crochet', category: 'natural' },
-    { number: '05', title: 'Bespoke Bridal Styling', category: 'bridal' },
-    { number: '06', title: 'Hair Care, Wash & Heat Treatments', category: 'treatments' },
-    { number: '07', title: "Children's Styling & Beauty Add-ons", category: 'beauty' },
+  const sections: { number: string; title: string; category: PriceListItem['category']; icon: React.ComponentType<{ className?: string }> }[] = [
+    { number: '01', title: 'Braids & Twist Artistry', category: 'braids', icon: BraidWeaveIcon },
+    { number: '02', title: 'Ghana Weaving & Scalp Cornrows', category: 'weaving', icon: CornrowIcon },
+    { number: '03', title: 'Wig Revamp & Construction', category: 'wigs', icon: WigIcon },
+    { number: '04', title: 'Natural Hair, Locs & Crochet', category: 'natural', icon: LocSpiralIcon },
+    { number: '05', title: 'Bespoke Bridal Styling', category: 'bridal', icon: TiaraIcon },
+    { number: '06', title: 'Hair Care, Wash & Heat Treatments', category: 'treatments', icon: HairCareDropIcon },
+    { number: '07', title: "Children's Styling & Beauty Add-ons", category: 'beauty', icon: ShimmerStarIcon },
   ];
 
   return (
@@ -71,12 +81,14 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
           {sections.map((sec) => {
             const items = OFFICIAL_PRICE_LIST.filter((i) => i.category === sec.category);
             if (items.length === 0) return null;
+            const ChapterIcon = sec.icon;
 
             return (
               <div key={sec.category} className="space-y-6">
                 {/* Chapter Heading */}
-                <div className="flex items-baseline justify-between border-b border-[#3E2145] pb-3">
-                  <div className="flex items-baseline gap-3">
+                <div className="flex items-center justify-between border-b border-[#3E2145] pb-3">
+                  <div className="flex items-center gap-3">
+                    <ChapterIcon className="w-4 h-4 text-[#D8C5DC]" />
                     <span className="text-xs font-serif text-[#AFA2B3] tracking-widest">
                       {sec.number}
                     </span>
@@ -216,7 +228,7 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20b858] text-white text-xs font-semibold tracking-wider uppercase px-5 py-3 rounded-full transition-colors cursor-pointer"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <WhatsAppIcon className="w-3.5 h-3.5" />
               <span>Chat With Comfort</span>
             </a>
           </div>

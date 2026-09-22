@@ -1,8 +1,9 @@
 import React from 'react';
 import { PageId } from '../types';
-import { BUSINESS_INFO, IMAGES } from '../data/brandData';
-import { CheckCircle2, ArrowRight, Sparkles, MapPin, Zap, Coffee, Phone, MessageSquare } from 'lucide-react';
+import { BUSINESS_INFO, IMAGES, localShot } from '../data/brandData';
+import { BrandCheckIcon } from '../components/Icons';
 import { ReplaceableImage } from '../components/ReplaceableImage';
+import { Reveal } from '../components/motion/Reveal';
 
 interface AboutPageProps {
   onNavigate: (page: PageId) => void;
@@ -10,6 +11,7 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking }) => {
+  const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(BUSINESS_INFO.address)}&output=embed`;
   return (
     <div className="w-full">
       {/* ============================================================ */}
@@ -19,7 +21,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-16 items-center">
             {/* Left Text */}
-            <div className="md:col-span-6 lg:col-span-6 space-y-6 text-left">
+            <Reveal className="md:col-span-6 lg:col-span-6 space-y-6 text-left">
               <span className="text-[11px] uppercase tracking-[0.24em] text-[#3D1E43] font-bold block">
                 ABOUT COMPREMIER'S TOUCH · UYO
               </span>
@@ -35,16 +37,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
               <p className="text-base sm:text-lg text-[#635A65] leading-relaxed">
                 In an era where many salons prioritize fast seat turnover over hair longevity, Compremier's Touch was founded on 6 Effiong Ukpong Street on a single standard: hair gets the time it needs, and the work is finished properly.
               </p>
-
-              <div className="p-6 rounded-2xl bg-white/80 backdrop-blur-xs border border-[#E3D3E0] text-xs sm:text-sm text-[#635A65] space-y-2.5">
-                <p className="font-semibold text-[#211B22] uppercase tracking-wider text-[11px]">
-                  Artisan Profile & Background
-                </p>
-                <p className="leading-relaxed">
-                  Led by Comfort, master braider and wig stylist, the studio holds a 4.8★ rating across verified Google reviews in Uyo, Akwa Ibom State. From calm morning bridal suites to hand-ventilated wigs shipped nationwide, every session is finished with even symmetry and scalp health in mind.
-                </p>
-              </div>
-            </div>
+            </Reveal>
 
             {/* Right Portrait */}
             <div className="md:col-span-6 lg:col-span-6">
@@ -52,17 +45,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
                 <div className="overflow-hidden rounded-2xl aspect-4/5 shadow-[0_20px_50px_-10px_rgba(61,30,67,0.12)] border border-[#E3D3E0] bg-white">
                   <ReplaceableImage
                     imageKey="about_founder_portrait"
-                    defaultSrc={IMAGES.founderPortrait}
+                    defaultSrc={localShot('ceo.jpg') ?? IMAGES.founderPortrait}
                     badgeLabel="Founder Portrait"
-                    alt="Comfort, Founder & Lead Stylist of Compremier's Touch"
+                    alt="Comfort Obot, Founder & CEO of Compremier's Touch"
                     containerClassName="w-full h-full"
                     className="w-full h-full object-cover"
                     loading="eager"
                   />
                 </div>
-                <div className="mt-4 flex items-center justify-between text-xs text-[#716A72] px-1 font-medium">
-                  <span className="text-[#211B22]">Comfort · Lead Hair Stylist</span>
-                  <span>Uyo, Akwa Ibom</span>
+                <div className="mt-4 flex items-center justify-between px-1">
+                  <div>
+                    <p className="font-serif text-lg font-bold text-[#211B22] leading-tight">Comfort Obot</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#3D1E43] font-semibold">Founder &amp; CEO · Compremier's Touch</p>
+                  </div>
+                  <span className="text-xs text-[#716A72] font-medium">Uyo, Akwa Ibom</span>
                 </div>
               </div>
             </div>
@@ -137,15 +133,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
               </h3>
               <ul className="space-y-3 text-xs sm:text-sm text-[#716A72]">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
+                  <BrandCheckIcon className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
                   <span>A peaceful, uncrowded, private appointment environment.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
+                  <BrandCheckIcon className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
                   <span>Gentle, zero-headache tension that protects your hairline.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
+                  <BrandCheckIcon className="w-4 h-4 text-[#3D1E43] shrink-0 mt-0.5" />
                   <span>Honest styling advice and tailored at-home care instructions.</span>
                 </li>
               </ul>
@@ -196,19 +192,18 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
               </div>
             </div>
 
-            {/* Right Still-Life Atmosphere */}
+            {/* Right Google Maps Location */}
             <div className="md:col-span-6 lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden aspect-4/3 border border-[#3E2145] shadow-2xl">
-                <ReplaceableImage
-                  imageKey="about_studio_atmosphere"
-                  defaultSrc={IMAGES.studioAtmosphere}
-                  badgeLabel="Studio Atmosphere"
-                  alt="Compremier's Touch Studio Ambience"
-                  containerClassName="w-full h-full"
-                  className="w-full h-full object-cover"
+              <div className="relative rounded-2xl overflow-hidden aspect-4/3 border border-[#3E2145] shadow-2xl bg-[#1C0D20]">
+                <iframe
+                  title="Compremier's Touch studio location on Google Maps"
+                  src={mapsEmbedUrl}
+                  className="w-full h-full border-0"
                   loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6 text-white text-left pointer-events-none">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none flex items-end p-6 text-white text-left">
                   <div className="space-y-1">
                     <p className="font-serif text-lg font-medium text-white">Effiong Ukpong St, Uyo</p>
                     <p className="text-xs text-white/80">Akwa Ibom State, Nigeria</p>

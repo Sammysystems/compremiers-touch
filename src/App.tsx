@@ -10,7 +10,10 @@ import { GalleryPage } from './pages/GalleryPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { CustomImageProvider } from './context/CustomImageContext';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { ScrollProgress } from './components/motion/ScrollProgress';
+import { FilmGrain } from './components/motion/FilmGrain';
+import { BackToTop } from './components/motion/BackToTop';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
@@ -49,6 +52,7 @@ export default function App() {
 
   return (
     <CustomImageProvider>
+      <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-[#211B22] selection:bg-[#3D1E43] selection:text-white relative">
         {/* Global Navigation */}
         <Navbar
@@ -110,13 +114,22 @@ export default function App() {
         {/* Fixed WhatsApp Floating Button */}
         <WhatsAppFloatingButton />
 
+        {/* Signature motion layer */}
+        <ScrollProgress />
+        <FilmGrain />
+        <BackToTop />
+
         {/* Quick Booking Modal */}
-        <BookingModal
-          isOpen={isBookingModalOpen}
-          onClose={handleCloseBooking}
-          preselectedService={selectedBookingService}
-        />
+        <AnimatePresence>
+          {isBookingModalOpen && (
+            <BookingModal
+              onClose={handleCloseBooking}
+              preselectedService={selectedBookingService}
+            />
+          )}
+        </AnimatePresence>
       </div>
+      </MotionConfig>
     </CustomImageProvider>
   );
 }

@@ -1,7 +1,8 @@
 import React from 'react';
 import { PageId } from '../types';
 import { BUSINESS_INFO } from '../data/brandData';
-import { Phone, MapPin, Clock, MessageSquare, ArrowUpRight } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from './Icons';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -36,14 +37,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
                 href={BUSINESS_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:-translate-y-0.5"
                 aria-label="WhatsApp Studio Chat"
               >
-                <MessageSquare className="w-4 h-4 text-[#25D366]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               </a>
               <a
                 href={BUSINESS_INFO.phoneTel}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:-translate-y-0.5"
                 aria-label="Call Studio Phone"
               >
                 <Phone className="w-4 h-4 text-white" />
@@ -150,7 +151,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
             
             <div className="space-y-3 text-sm text-white/80">
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#AFA2B3] shrink-0" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 shrink-0">
+                  <Phone className="w-3.5 h-3.5 text-[#AFA2B3]" />
+                </span>
                 <a
                   href={BUSINESS_INFO.phoneTel}
                   className="hover:text-white font-medium text-white transition-colors"
@@ -160,7 +163,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
               </div>
 
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#AFA2B3] shrink-0 mt-0.5" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 border border-white/10 shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#AFA2B3]" />
+                </span>
                 <span>{BUSINESS_INFO.address}</span>
               </div>
 

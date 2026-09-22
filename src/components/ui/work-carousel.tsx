@@ -27,7 +27,7 @@ export const WorkCarousel: React.FC<WorkCarouselProps> = ({ slides }) => {
       <Carousel.ItemGroup className="overflow-hidden rounded-[24px] border border-[#E6E0E6] shadow-xs mb-6">
         {slides.map((slide, index) => (
           <Carousel.Item key={slide.id} index={index}>
-            <div className="relative w-full h-[380px] sm:h-[440px] lg:h-[520px] overflow-hidden group">
+            <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[520px] overflow-hidden group">
               <ReplaceableImage
                 imageKey={slide.imageKey}
                 defaultSrc={slide.image}
@@ -37,15 +37,7 @@ export const WorkCarousel: React.FC<WorkCarouselProps> = ({ slides }) => {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-left">
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#E5B54F] font-bold">
-                  {slide.tag}
-                </span>
-                <h3 className="font-serif text-2xl sm:text-3xl text-white mt-1.5">
-                  {slide.title}
-                </h3>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#241228]/60 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-500" />
             </div>
           </Carousel.Item>
         ))}

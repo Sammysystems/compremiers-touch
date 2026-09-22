@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { FAQ_ITEMS, BUSINESS_INFO } from '../data/brandData';
-import { Plus, Minus, MessageSquare, ArrowRight, Sparkles, HelpCircle } from 'lucide-react';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from './Icons';
 
 interface FAQAccordionProps {
   onOpenBooking?: (serviceName?: string) => void;
@@ -34,8 +35,8 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
       <div className="max-w-[1080px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7F3] border border-[#E6E0E6] text-[11px] uppercase tracking-[0.2em] text-[#3D1E43] font-semibold mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-[#3D1E43]" />
+          <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[#3D1E43] font-semibold mb-4">
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#E5B54F]" />
             <span>Client Inquiries & Guidance</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#211B22] font-normal tracking-tight mb-4">
@@ -144,7 +145,6 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
           <div className="space-y-1">
             <h4 className="font-serif text-lg font-bold text-[#211B22] flex items-center justify-center sm:justify-start gap-2">
               <span>Have a bridal or styling question?</span>
-              <Sparkles className="w-4 h-4 text-[#3D1E43]" />
             </h4>
             <p className="text-xs sm:text-sm text-[#716A72]">
               Chat directly with our lead artist on WhatsApp for immediate date availability and custom consultations.
@@ -158,7 +158,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20b858] text-white text-xs font-semibold tracking-wider uppercase px-5 py-3 rounded-full transition-all duration-200 shadow-xs cursor-pointer"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <WhatsAppIcon className="w-3.5 h-3.5" />
               <span>WhatsApp Us</span>
             </a>
 

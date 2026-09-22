@@ -26,3 +26,10 @@ npm-debug.log*
 # Temp
 .tmp/
 .temp/
+
+# Raw source originals (curated copies live in src/assets/)
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/*.gif
