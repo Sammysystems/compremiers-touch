@@ -60,9 +60,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 text-left group cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#3D1E43]"
             aria-label="Compremier's Touch Homepage"
           >
-            {/* Distinctive Monogram Shield */}
-            <div className="w-10 h-10 rounded-full bg-[#241228] text-[#FAF7F3] border border-[#3E2145] flex items-center justify-center font-serif text-base font-medium tracking-normal transition-all duration-300 group-hover:scale-108 group-hover:border-[#E5B54F] shadow-xs">
-              CT
+            {/* Brand Logo Medallion */}
+            <div className="w-10 h-10 rounded-full overflow-hidden border border-[#3E2145] shadow-xs transition-all duration-300 group-hover:scale-108 group-hover:border-[#E5B54F] shrink-0">
+              <img src="/logo.jpg" alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
             </div>
 
             <div>
@@ -203,8 +203,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 {/* Drawer Header with Monogram */}
                 <div className="flex items-center justify-between pb-6 border-b border-[#E3D8CE]">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-[#241228] text-white flex items-center justify-center font-serif text-xs font-semibold">
-                      CT
+                    <div className="w-8 h-8 rounded-full overflow-hidden border border-[#3E2145] shrink-0">
+                      <img src="/logo.jpg" alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
                     </div>
                     <div>
                       <span className="font-serif text-base font-bold text-[#211B22] block leading-tight">

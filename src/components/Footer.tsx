@@ -23,12 +23,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 pb-14 border-b border-white/15">
           {/* Brand Column */}
           <div className="md:col-span-4 space-y-4 text-left">
-            <span className="font-serif text-2xl lg:text-3xl font-normal tracking-tight block text-white">
-              COMPREMIER'S TOUCH
-            </span>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#AFA2B3] font-semibold">
-              HAIR ARTISTRY · UYO
-            </p>
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-full overflow-hidden border border-[#E5B54F]/40 shadow-lg shrink-0">
+                <img src="/logo.jpg" alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div>
+                <span className="font-serif text-2xl lg:text-3xl font-normal tracking-tight block text-white">
+                  COMPREMIER'S TOUCH
+                </span>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#AFA2B3] font-semibold">
+                  HAIR ARTISTRY · UYO
+                </p>
+              </div>
+            </div>
             <p className="text-sm text-white/80 max-w-sm leading-relaxed pt-1">
               A private studio in Uyo for bridal hair, precision braids, wig revamping, and locs — with the care each service gets to take.
             </p>
