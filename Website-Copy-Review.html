@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Compremier's Touch — Complete Website Copy Review</title>
+<style>
+  :root {
+    --plum: #241228;
+    --plum2: #3D1E43;
+    --plum3: #3E2145;
+    --gold: #E5B54F;
+    --cashmere: #F4EFEA;
+    --rose: #F6EFF4;
+    --alabaster: #FAF7F3;
+    --ink: #211B22;
+    --ink2: #716A72;
+    --ink3: #615963;
+    --line: #E8E1D9;
+    --wap: #25D366;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .page { max-width: 820px; margin: 0 auto; padding: 22px 34px 34px; }
+  header.cover {
+    background: var(--plum);
+    color: #fff;
+    padding: 40px 44px 30px;
+    border-radius: 18px;
+    margin-bottom: 26px;
+  }
+  header.cover .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+  header.cover h1 { font-family: Georgia, serif; font-size: 34px; line-height: 1.12; margin: 10px 0 6px; font-weight: 700; }
+  header.cover .sub { color: #D8C5DC; font-size: 13px; max-width: 60ch; }
+  .meta-strip { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; font-size: 12px; color: #E8DCED; }
+  .meta-strip b { color: #fff; }
+  .chip {
+    display: inline-block; background: #fff; border: 1px solid var(--line);
+    color: var(--plum2); font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+  }
+  h2.sec {
+    font-family: Georgia, serif; font-size: 22px; color: var(--plum);
+    margin: 34px 0 4px; border-bottom: 2px solid var(--gold); padding-bottom: 6px;
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--plum2); font-weight: 700; }
+  h3 { font-family: Georgia, serif; font-size: 16px; margin: 18px 0 4px; color: var(--ink); }
+  h4 { font-size: 13px; margin: 12px 0 3px; color: var(--plum2); text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 5px 0; color: var(--ink2); }
+  p.strong { color: var(--ink); }
+  .block {
+    border: 1px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 14px 18px; margin: 10px 0;
+  }
+  .block.alt { background: var(--alabaster); }
+  .block.rose { background: var(--rose); border-color: #E8DCE5; }
+  .block.goldb { background: #FBF6EA; border-color: #E9DCBB; }
+  .block.dark { background: var(--plum); border-color: var(--plum3); color: #fff; }
+  .block.dark p { color: #C4B5C8; }
+  .block.dark .ew { color: var(--gold); }
+  .mini { font-size: 11px; color: var(--ink2); }
+  .lbl { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink2); }
+  .lbl.plum { color: var(--plum2); }
+  .lbl.gold { color: var(--gold); }
+  ul.tight { margin: 4px 0 4px 18px; padding: 0; color: var(--ink2); }
+  ul.tight li { margin: 2px 0; }
+  .qmark { color: var(--plum2); font-family: Georgia, serif; font-weight: 700; }
+  .notice {
+    border: 1px dashed var(--gold); background: #FFFBF0; border-radius: 10px;
+    padding: 10px 14px; margin: 12px 0; font-size: 11.5px; color: #6B5316;
+  }
+  table.menu { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 11.5px; }
+  table.menu th {
+    background: var(--plum); color: #fff; text-align: left; font-size: 10px;
+    letter-spacing: .08em; text-transform: uppercase; padding: 7px 9px;
+  }
+  table.menu td { border: 1px solid #E5D9E4; padding: 6px 9px; vertical-align: top; }
+  table.menu tr:nth-child(even) td { background: #FBF8FA; }
+  table.menu .num { color: var(--plum2); font-weight: 700; font-size: 10px; white-space: nowrap; }
+  table.menu .price { white-space: nowrap; font-weight: 600; color: var(--ink); }
+  table.menu .price .hi { color: var(--ink2); font-weight: 400; font-size: 10.5px; }
+  .badge { display: inline-block; background: var(--plum2); color: #fff; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; margin-left: 5px; vertical-align: middle; }
+  .badge.gold { background: var(--gold); color: var(--plum); }
+  .reflist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+  .pagebreak { page-break-before: always; }
+  .footline { margin-top: 30px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink2); }
+  .checklist label { display: block; padding: 6px 0; }
+  .review-flag { border-left: 4px solid #C99A3A; background: #FFF8E8; padding: 8px 12px; margin: 8px 0; font-size: 11.5px; }
+  @media print {
+    body { font-size: 11px; }
+    .page { max-width: 100%; padding: 12px 14px; }
+    h2.sec { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="page">
+  <header class="cover">
+    <div class="eyebrow">Complete Website Copy Review</div>
+    <h1>Compremier's Touch</h1>
+    <div class="sub">All written copy on the website — homepage through contact page, including shared elements (navbar, booking modal, footer, price menu). For owner review and correction before final backend wiring.</div>
+    <div class="meta-strip">
+      <span><b>Prepared:</b> 23 September 2026</span>
+      <span><b>Site:</b> compremiers-touch (private repo)</span>
+      <span><b>Version:</b> v1 — Final Copy Pass</span>
+    </div>
+  </header>
+
+  <!-- Business master details -->
+  <h2 class="sec">0. Master Business Details <span class="chip">Global — everywhere</span></h2>
+  <p class="strong serif" style="font-size:16px">"Your hair is treated as craft."</p>
+  <div class="block">
+    <p><span class="lbl plum">Business / legal name:</span> &nbsp;<b>Compremier's Touch</b> / Compremier's Touch Beauty Studio</p>
+    <p><span class="lbl plum">Descriptor:</span> &nbsp;Bridal Hair · Braids · Wig Revamp · Beauty</p>
+    <p><span class="lbl plum">Business type:</span> &nbsp;Beauty Salon / Hair Artistry Studio</p>
+    <p><span class="lbl plum">Tagline:</span> &nbsp;Your hair is treated as craft.</p>
+    <p><span class="lbl plum">Phone:</span> &nbsp;0708 303 9399 &nbsp;(+234 708 303 9399)</p>
+    <p><span class="lbl plum">WhatsApp:</span> &nbsp;wa.me/2347083039399</p>
+    <p><span class="lbl plum">Address:</span> &nbsp;6 Effiong Ukpong St, Uyo 520103, Akwa Ibom, Nigeria</p>
+    <p><span class="lbl plum">Hours:</span> &nbsp;Monday – Saturday: 9:00 AM – 5:00 PM · Closed Sunday &nbsp;(status shown: "Open · Closes 5 PM")</p>
+    <p><span class="lbl plum">Google rating:</span> &nbsp;4.8 / 5 &nbsp;·&nbsp; 50+ Google Reviews</p>
+    <p><span class="lbl plum">Specialties:</span> &nbsp;Bridal Styling · Knotless Braids · Wig Revamp &amp; Melt · Locs &amp; Dreadlocks</p>
+  </div>
+
+  <h2 class="sec">Review &amp; Approval Checklist</h2>
+  <div class="block alt">
+    <div class="reflist">
+      <div class="checklist">
+        <label><input type="checkbox" /> Strong (brand) statement — Approved</label>
+        <label><input type="checkbox" /> "It's Your Look. Make It Yours." — Approved</label>
+        <label><input type="checkbox" /> Headline wording + emphasis — Approved</label>
+        <label><input type="checkbox" /> Reviews (names, quotes, ratings) — Approved</label>
+        <label><input type="checkbox" /> Pricing — all rates — Approved</label>
+        <label><input type="checkbox" /> Influencer-style headlines — Approved</label>
+      </div>
+      <div class="checklist">
+        <label><input type="checkbox" /> Specificity (hours, guarantees, caves) — Approved</label>
+        <label><input type="checkbox" /> Own voice ("emit honestly, no AI-isms") — Approved</label>
+        <label><input type="checkbox" /> CTA button copy — Approved</label>
+        <label><input type="checkbox" /> Sentiment/proof marks — Approved</label>
+        <label><input type="checkbox" /> Closing value propositions — Approved</label>
+        <label><input type="checkbox" /> Inside jokes / winks in subtext — Approved</label>
+      </div>
+    </div>
+    <p class="mini" style="margin-top:8px">Tick each box once you've read that section in this document and confirmed the copy. Any item you want changed — write the exact replacement beside it and send this PDF back.</p>
+  </div>
+
+  <!-- ================= SHARED ELEMENTS ================= -->
+  <h2 class="sec pagebreak">1. Shared Site Elements <span class="chip">Navbar · Footer · FAB</span></h2>
+
+  <h3>1.1 Navigation Bar (top of every page)</h3>
+  <div class="block">
+    <p><span class="lbl">Brand wordmark:</span> <b>COMPREMIER'S TOUCH</b> + subline <b>HAIR ARTISTRY STUDIO · UYO</b> (with logo medallion).</p>
+    <p><span class="lbl">Menu links:</span> Home · Services &amp; Rates · Gallery · About · Contact</p>
+    <p><span class="lbl">CTA buttons:</span> WhatsApp (quick chat) · <b>Book Appointment</b></p>
+  </div>
+
+  <h3>1.2 WhatsApp Floating Button (bottom-right of every page)</h3>
+  <div class="block">
+    <p class="strong">Chat directly with Comfort</p>
+    <p class="mini">Green WhatsApp circle button labelled "Chat with Compremier's Touch on WhatsApp" — reveals the hint badge "Chat directly with Comfort" when hovered, then connects to:<br />"Hi Compremier's Touch, I'd like to book an appointment."</p>
+  </div>
+
+  <h3>1.3 Footer</h3>
+  <div class="block dark">
+    <p><span class="lbl gold">Brand column:</span> <b style="color:#fff">COMPREMIER'S TOUCH</b> · <span style="color:#E8DCED">HAIR ARTISTRY · UYO</span><br />
+    &nbsp;&nbsp;<span class="mini" style="color:#AFA2B3">Bridal Hair · Braids · Wig Revamp · Beauty / "Your hair is treated as craft."</span></p>
+    <p><span class="lbl gold">Quick links:</span> Home · Services · About · Gallery · Contact · FAQs &amp; Policies</p>
+    <p><span class="lbl gold">Studio &amp; Hours:</span> <b style="color:#fff">Walk-ins &amp; Appointments Welcome</b><br />
+    &nbsp;&nbsp;<span style="color:#E8DCED">Monday – Saturday: 9:00 AM – 5:00 PM · Closed Sunday</span><br />
+    &nbsp;&nbsp;<span style="color:#F6D886">★ 4.8 / 5 · 50+ Google Reviews</span></p>
+    <p><span class="lbl gold">Contact:</span> 0708 303 9399 · 6 Effiong Ukpong St, Uyo 520103, Akwa Ibom, Nigeria · <b style="color:#fff">Book Appointment</b></p>
+    <p style="color:#AFA2B3">© 2026 Compremier's Touch. All rights reserved.<br /><i>Your Hair. Your Signature. · Uyo, Nigeria</i></p>
+  </div>
+
+  <!-- ================= HOME ================= -->
+  <h2 class="sec pagebreak">2. Home Page <span class="chip">Section by section</span></h2>
+
+  <h3>2.1 Hero</h3>
+  <div class="block dark">
+    <p class="ew">COMPREMIER'S TOUCH · UYO, AKWA IBOM</p>
+    <p class="serif" style="font-size:20px; color:#fff"><b>Your Hair.</b><br /><b>Your Signature.</b></p>
+    <p>At Compremier's Touch, we give you a look that's yours alone, a signature no one else can copy, and the confidence to let it speak first.</p>
+    <p><span style="color:var(--gold)">Bridal Hair · Knotless Braids · Wig Restoration · Locs</span></p>
+    <p style="color:#E8DCED"><b>★ 4.8 / 5 on Google</b> · 50+ Reviews · <span class="mini" style="color:#AFA2B3">Verified reviews from Uyo &amp; Lagos</span></p>
+    <p class="mini"><span class="ew">CTA:</span> <b style="color:#fff">Book Your Signature</b> &nbsp;|&nbsp; View Services &amp; Rates</p>
+  </div>
+
+  <h3>2.2 Trust Strip — 4 pillars</h3>
+  <div class="reflist">
+    <div class="block"><b class="serif" style="font-size:14px">Personalized Care</b><p>Consultation, honest advice, and aftercare instructions are built into every appointment.</p></div>
+    <div class="block"><b class="serif" style="font-size:14px">Bridal &amp; Event Styling</b><p>Bridal trials before the date, secure veil &amp; tiara placement, all-day touch-ups.</p></div>
+    <div class="block"><b class="serif" style="font-size:14px">Wig Revamp &amp; Restoration</b><p>Careful restoration, styling and custom installation.</p></div>
+    <div class="block"><b class="serif" style="font-size:14px">Private Studio Experience</b><p>One chair at a time, no competing loudspeakers, and a standby generator that keeps appointments running.</p></div>
+  </div>
+
+  <h3>2.3 Our Craft — services preview + arched cards</h3>
+  <div class="block alt">
+    <p class="lbl plum">OUR CRAFT</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Bridal Hair, Braids, Wigs &amp; Locs.</b></p>
+    <p>From precision bridal updos to knotless braids, wig restoration and loc cultivation — with the full price list and booking details on the services page.</p>
+    <p class="mini"><span class="chip">Official Price Menu (23 Services)</span> → link to Services page</p>
+  </div>
+  <div class="reflist">
+    <div class="block rose"><p class="lbl plum">BRIDAL ARTISTRY — ₦50,000</p><p class="strong serif" style="margin:2px 0">Sculpted ceremony updos, bridal trial session &amp; all-day support.</p><p class="mini">CTA: Reserve Session</p></div>
+    <div class="block rose"><p class="lbl plum">KNOTLESS BRAIDS — from ₦8,000</p><p class="strong serif" style="margin:2px 0">Tension-free knotless, regular long braids &amp; bohemian micro twists.</p><p class="mini">CTA: Book Braids</p></div>
+    <div class="block rose"><p class="lbl plum">WIG REVAMP — ₦8,000</p><p class="strong serif" style="margin:2px 0">Clarifying wash, deep fiber conditioning &amp; silk-finish restyle.</p><p class="mini">CTA: Book Revamp</p></div>
+    <div class="block rose"><p class="lbl plum">BEGINNERS LOCS — ₦20,000</p><p class="strong serif" style="margin:2px 0">Precision grid parting, coil foundation &amp; botanical scalp care.</p><p class="mini">CTA: Start Locs</p></div>
+  </div>
+
+  <h3>2.4 Brand Story Banner</h3>
+  <div class="block dark">
+    <p class="ew">MORE THAN A SALON</p>
+    <p class="serif" style="font-size:18px; color:#fff"><b>It's Your Look.<br />Make It Yours.</b></p>
+    <p>Every style starts with understanding what you want, what you're wearing it for, and how you want to feel when it's finished.</p>
+    <p class="mini"><span class="ew">CTA:</span> <b style="color:#fff">Our Approach</b> → About page</p>
+  </div>
+
+  <h3>2.5 The Work — portfolio carousel</h3>
+  <div class="block">
+    <p class="lbl plum">THE WORK</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Hair Worth Looking At Twice.</b></p>
+    <p class="mini">CTA: View The Full Gallery → Gallery page</p>
+    <p class="mini">Six portfolio slides, each a photo with a label; per your direction the caption text is removed on the live site — images display clean with the gradient. For the record the internal labels are:</p>
+    <ul class="tight">
+      <li>Regal Ceremony Hair — Signature Bridal</li>
+      <li>Fine-Grid Knotless Braids — Knotless Parting</li>
+      <li>Restored Lace Frontal Wig — Wig Restored</li>
+      <li>Organic Loc Maintenance — Loc Care</li>
+      <li>Compremier Work Showcase — Studio Craft (×2)</li>
+    </ul>
+  </div>
+
+  <h3>2.6 Reviews Marquee</h3>
+  <div class="block">
+    <p><b class="serif" style="font-size:14px">What Clients Say</b> &nbsp; <span class="chip">★ 4.8 / 5 Rating · 50+ Google Reviews</span> &nbsp; <span class="chip" style="background:var(--alabaster)">Verified Google Reviews</span></p>
+    <p class="mini">Scrolling ribbon of client testimonials (hover pauses). All quotes shown on the site:</p>
+    <ul class="tight">
+      <li><b>Nsikan Akpan</b> (Uyo, Akwa Ibom) — "Compremier's hands are gifted. She makes the most beautiful braids you'll see in the city of Uyo, her creativity is topnotch." — Highlight: Creativity is topnotch — Braids &amp; Hair Artistry</li>
+      <li><b>Afoma Obiakor</b> (Lagos / Uyo Client) — "Had the best braids I've had in a while. Then took 4 wigs for revamping. The wigs, including one I wasn't sure could be revived, were delivered to me in Lagos looking as good as new." — Wig Revamping &amp; Braids</li>
+      <li><b>Bridget David</b> (Uyo, Akwa Ibom) — "The best plug for any kind of braids in Uyo. It's either Compremier's Touch or no other braider." — Precision Braids</li>
+      <li><b>Verified Client</b> (Uyo, Akwa Ibom) — "Bridal hair styling and wig revamp done with sheer patience and precision. She takes time to listen to what suits your face shape and personal style." — Bridal Styling &amp; Wig Care</li>
+      <li><b>Ekaette Udoh</b> (Ewet Housing, Uyo) — "Her French curl and goddess braids are so lightweight and scalp-friendly. No post-braiding headaches, neat parting that lasted over 6 weeks." — Goddess &amp; French Curl Braids</li>
+      <li><b>Idara Bassey</b> (Shelter Afrique, Uyo) — "She revived my human hair lace frontal wig after another salon ruined the curl pattern. She treated the hair and restored the silk luster completely." — Lace Frontal Revival</li>
+    </ul>
+  </div>
+
+  <h3>2.7 Studio Booking Moment</h3>
+  <div class="block">
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Ready For Your Best Hair?</b></p>
+    <p>Tell us what you're looking for and take the first step toward your next appointment.</p>
+    <p class="mini"><span class="chip">Book Appointment</span> <span class="chip">WhatsApp Us</span> · 0708 303 9399 · 6 Effiong Ukpong St, Uyo 520103, Akwa Ibom, Nigeria</p>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <h2 class="sec pagebreak">3. Services &amp; Rates Page <span class="chip">Full price menu</span></h2>
+
+  <h3>3.1 Page Header</h3>
+  <div class="block alt">
+    <p class="lbl plum">SERVICES &amp; CRAFT DISCIPLINES</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Know The Look. Know The Price. Know Your Date.</b></p>
+    <p>Set rates for every service, trial sessions before your big day, and a deposit that locks your date. You'll know exactly what you're booking before you book.</p>
+    <p class="mini"><span class="chip">Private Studio Suite in Uyo</span> <span class="chip">Interstate Wig Delivery Available</span> <span class="chip">VIP Home Service &amp; Bridal Travel</span></p>
+  </div>
+
+  <h3>3.2 What Each Service Includes — 6 craft disciplines</h3>
+
+  <div class="block">
+    <p class="lbl plum">BRIDAL — <span class="chip" style="background:var(--plum2);color:#fff">Signature Discipline</span></p>
+    <p class="strong serif" style="font-size:15px">Bridal Hair Styling</p>
+    <p class="serif"><i>"Trials, secure placement, and on-day touch-ups."</i></p>
+    <p>From intimate civil ceremonies to traditional Nigerian wedding ceremonies and white wedding receptions, each bridal look is sculpted to honor your facial symmetry, wedding gown neckline, and personal poise.</p>
+    <p class="mini">What the experience includes:</p>
+    <ul class="tight">
+      <li>In-depth bridal consultation &amp; style exploration</li>
+      <li>Hair texture preparation, conditioning &amp; scalp care</li>
+      <li>Trial session availability prior to the wedding date</li>
+      <li>Veil, crown, hair vine &amp; tiara secure placement</li>
+      <li>Bridal morning on-site touch-up assurance</li>
+    </ul>
+    <p class="mini">Estimated duration: 3 – 4 Hours · <b>Enquire for a bridal quote</b> &nbsp;·&nbsp; CTAs: Book This Craft / WhatsApp</p>
+  </div>
+
+  <div class="block">
+    <p class="lbl plum">BRAIDS</p>
+    <p class="strong serif" style="font-size:15px">Braids &amp; Twists</p>
+    <p class="serif"><i>"Knotless, goddess, and passion twists with scalp-friendly parting."</i></p>
+    <p>Braids should protect your hair and keep tension off your hairline and edges. Every line is parted with surgical precision, and styles finish with hydration and edge care so your edges stay settled and the style lasts.</p>
+    <ul class="tight">
+      <li>Knotless Braids (Small, Smedium, Medium, Large)</li>
+      <li>Goddess Braids with luxury curly human hair tendrils</li>
+      <li>Passion Twists &amp; Bohemian Senegalese Twists</li>
+      <li>Clean scalp hydration &amp; edge treatment finishing</li>
+      <li>Lightweight weight distribution for maximum scalp comfort</li>
+    </ul>
+    <p class="mini">Estimated duration: 4 – 6 Hours · <b>Enquire for pricing &amp; length options</b></p>
+  </div>
+
+  <div class="block">
+    <p class="lbl plum">WIGS</p>
+    <p class="strong serif" style="font-size:15px">Wig Revamp &amp; Installation</p>
+    <p class="serif"><i>"Wash, detox, knot-bleach, pluck, and re-style to a fresh-out-the-bundle finish."</i></p>
+    <p>Breathe new life into your cherished luxury wigs. We wash, deep-detox, reconstruct, pluck, bleach knots, and style them to look fresh out of the bundle, completed with flawless glueless or adhesive installations.</p>
+    <ul class="tight">
+      <li>Deep clarifies, protein conditioning &amp; steaming baths</li>
+      <li>Lace cleaning, knot bleaching &amp; custom plucked hairline</li>
+      <li>Texture revival (Bone straight press, silk press, or curl redefine)</li>
+      <li>Glueless customization &amp; secure elastic band fitting</li>
+      <li>Lace melt down with natural scalp illusion</li>
+    </ul>
+    <p class="mini">Estimated duration: 1 – 2 Days (Revamp) / 90 Mins (Install) · <b>Enquire for revamping tiers &amp; install</b></p>
+  </div>
+
+  <div class="block">
+    <p class="lbl plum">LOCS</p>
+    <p class="strong serif" style="font-size:15px">Locs &amp; Dreadlocks</p>
+    <p class="serif"><i>"Palm-roll retwists, interlocking, and clean starter grids."</i></p>
+    <p>Whether starting your locs or maintaining mature ones, we practice gentle palm-rolling, interlocking, and creative styling that respects the structural integrity of your hair.</p>
+    <ul class="tight">
+      <li>Starter locs initiation &amp; grid sectioning</li>
+      <li>Loc wash, residue detox &amp; botanical oil nourishment</li>
+      <li>Precision retwist (Palm roll &amp; interlocking options)</li>
+      <li>Editorial loc up-dos, barrels, ropes &amp; bridal loc styling</li>
+      <li>Tension-free root management</li>
+    </ul>
+    <p class="mini">Estimated duration: 2 – 3.5 Hours · <b>Enquire for consultation &amp; retwist quote</b></p>
+  </div>
+
+  <div class="block">
+    <p class="lbl plum">CARE</p>
+    <p class="strong serif" style="font-size:15px">Hair Care &amp; Scalp Therapy</p>
+    <p class="serif"><i>"Deep hydration, scalp detox, and protein repair before any install."</i></p>
+    <p>Great hair artistry starts with healthy natural hair underneath. We offer targeted restorative treatments that balance moisture, elasticity, and scalp circulation before any installation.</p>
+    <ul class="tight">
+      <li>Micro-mist deep hydration steaming therapy</li>
+      <li>Scalp detox &amp; clarifying tea tree exfoliation</li>
+      <li>Protein bond strengthening masks</li>
+      <li>Split-end dusting and perimeter trimming</li>
+      <li>Natural hair blowout with low-heat silk finishing</li>
+    </ul>
+    <p class="mini">Estimated duration: 60 – 90 Mins · <b>Enquire for treatment plans</b></p>
+  </div>
+
+  <div class="block">
+    <p class="lbl plum">ADD-ONS</p>
+    <p class="strong serif" style="font-size:15px">Add-Ons &amp; Special Services</p>
+    <p class="serif"><i>"Interstate deliveries, on-location styling, and 24-hour rush revamps."</i></p>
+    <p>Specialized support accommodating client schedules, long-distance wig revamps shipped across Nigeria, and on-location service for high-profile events.</p>
+    <ul class="tight">
+      <li>Interstate wig delivery service (e.g. Lagos, Abuja, Port Harcourt deliveries)</li>
+      <li>On-location bridal party styling &amp; travel arrangements</li>
+      <li>Emergency rush revamp turnarounds (24-hour service)</li>
+      <li>Bridal accessories styling &amp; placement assistance</li>
+    </ul>
+    <p class="mini">Estimated duration: Flexible · <b>Custom quote upon request</b></p>
+  </div>
+
+  <h3>3.3 The Service Menu &amp; Official Rates <span class="chip">Prices in Nigerian Naira</span></h3>
+  <div class="block dark">
+    <p class="ew">SALON TARIFF &amp; PRICE DIRECTORY</p>
+    <p class="serif" style="font-size:16px; color:#fff"><b>The Service Menu &amp; Official Rates</b></p>
+    <p>All prices are in Nigerian Naira (₦). Clear rates for in-studio appointments at our Uyo salon and VIP on-location visits across Akwa Ibom State.</p>
+    <p class="mini" style="color:#D8C5DC"><b style="color:#fff">Salon Rate:</b> In-studio at our private Uyo studio &nbsp;·&nbsp; <b style="color:#fff">Home Service:</b> On-location VIP service &nbsp;·&nbsp; Booking deposit: 30% to secure calendar slot</p>
+  </div>
+
+  <h4>01 · Braids &amp; Twist Artistry</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Home visit</th><th>Duration</th></tr>
+    <tr><td class="num">1</td><td>Knotless Braids <span class="badge">Studio Signature</span><p class="mini" style="margin:2px 0 0">Seamless, weightless knotless braiding crafted directly from the scalp for zero tension and natural movement.</p></td><td class="price">₦10,000</td><td class="price">₦20,000</td><td>4 – 5 hrs</td></tr>
+    <tr><td class="num">2</td><td>Regular Braids / Twists (Long)<p class="mini" style="margin:2px 0 0">Traditional parted box braids or long twists finished cleanly to waist or mid-back length with sealed tips.</p></td><td class="price">₦8,000</td><td class="price">₦15,000</td><td>4 hrs</td></tr>
+    <tr><td class="num">3</td><td>Coco / Micro Twist (Long) <span class="badge gold">Trending</span><p class="mini" style="margin:2px 0 0">Ultra-fine, high-density bohemian micro twists with extraordinary longevity and featherweight drape.</p></td><td class="price">₦12,000</td><td class="price">₦22,000</td><td>5 – 6 hrs</td></tr>
+    <tr><td class="num">4</td><td>Coco / Micro Twist (Short)<p class="mini" style="margin:2px 0 0">Chic shoulder or collarbone length micro twists offering versatile daily styling and easy maintenance.</p></td><td class="price">₦10,000</td><td class="price">₦18,000</td><td>4 hrs</td></tr>
+    <tr><td class="num">5</td><td>Kinky Extension Twist<p class="mini" style="margin:2px 0 0">Full-bodied, textured Afro-kinky twist artistry that mimics natural hair texture with rich volume.</p></td><td class="price">₦8,000</td><td class="price">₦15,000</td><td>3.5 – 4 hrs</td></tr>
+  </table>
+
+  <h4>02 · Ghana Weaving &amp; Scalp Cornrows</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Home visit</th><th>Duration</th></tr>
+    <tr><td class="num">6</td><td>Ghana Weaving (Shuku) <span class="badge">High Glam</span><p class="mini" style="margin:2px 0 0">Regal crown-centered high ponytail cornrows sculpted with gradual feed-in extensions and smooth edges.</p></td><td class="price">₦8,000</td><td class="price">₦15,000</td><td>2.5 – 3 hrs</td></tr>
+    <tr><td class="num">7</td><td>Ghana Weaving (All-Back)<p class="mini" style="margin:2px 0 0">Sleek, symmetrical feed-in cornrows directed back toward the nape with micro-calibrated parting lines.</p></td><td class="price">₦6,000</td><td class="price">₦12,000</td><td>2 – 2.5 hrs</td></tr>
+    <tr><td class="num">8</td><td>Stitch Cornrow <span class="badge">Precision Craft</span><p class="mini" style="margin:2px 0 0">Sharp, high-definition horizontal stitch lines engineered with surgical precision and neat edges.</p></td><td class="price">₦4,000</td><td class="price">₦10,000</td><td>1.5 – 2 hrs</td></tr>
+    <tr><td class="num">9</td><td>Classic All-Back<p class="mini" style="margin:2px 0 0">Clean, flat foundational scalp braids tailored for under-wig prep or protective natural hair rest.</p></td><td class="price">₦1,500</td><td class="price hi">—</td><td>45 mins</td></tr>
+    <tr><td class="num">10</td><td>Didi Hairdo (Inverted Weaving)<p class="mini" style="margin:2px 0 0">Traditional Nigerian inverted under-cornrows designed to stimulate hair follicles and promote length retention.</p></td><td class="price">₦2,000</td><td class="price hi">—</td><td>1 hr</td></tr>
+  </table>
+
+  <h4>03 · Wig Revamp &amp; Construction</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Gen · Elec</th><th>Duration</th></tr>
+    <tr><td class="num">11</td><td>Wig Revamp &amp; Restoration <span class="badge">Client Favorite</span><p class="mini" style="margin:2px 0 0">Clarifying deep wash, protein steam bath, knot bleaching review, hairline re-plucking, and signature heat styling.</p></td><td class="price">₦8,000</td><td class="price hi">—</td><td>3 – 4 days</td></tr>
+    <tr><td class="num">12</td><td>Wigging (Custom Construction)<p class="mini" style="margin:2px 0 0">Bespoke machine or hand-sewn wig making mapped to your exact head measurements with secure fit.</p></td><td class="price">₦6,000</td><td class="price hi">—</td><td>2 – 3 days</td></tr>
+    <tr><td class="num">13</td><td>Wig Thermal Curling<p class="mini" style="margin:2px 0 0">High-definition barrel or wand curls with thermal heat shield, bounce memory, and flexible hold spray.</p></td><td class="price">₦3,500</td><td class="price">Gen ₦5,000 <span class="hi">· Elec ₦3,500</span></td><td>1 hr</td></tr>
+    <tr><td class="num">14</td><td>Wig Silk Straightening<p class="mini" style="margin:2px 0 0">Glass-hair silk press treatment providing bone-straight sleekness, frizz immunity, and healthy luster.</p></td><td class="price">₦2,000</td><td class="price">Gen ₦3,500 <span class="hi">· Elec ₦2,000</span></td><td>45 mins</td></tr>
+  </table>
+
+  <h4>04 · Natural Hair, Locs &amp; Crochet</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Home visit</th><th>Duration</th></tr>
+    <tr><td class="num">15</td><td>Beginners Locs (Starter Locs) <span class="badge">Artisan Specialty</span><p class="mini" style="margin:2px 0 0">Geometric grid parting, comb coil or two-strand twist foundation with organic locking butter and scalp prep.</p></td><td class="price">₦20,000</td><td class="price">₦35,000</td><td>3 – 4 hrs</td></tr>
+    <tr><td class="num">16</td><td>Natural Hair Twist<p class="mini" style="margin:2px 0 0">Defined two-strand twists styled purely on natural virgin hair with nourishing botanical moisturizers.</p></td><td class="price">₦2,000</td><td class="price">₦5,000</td><td>1 – 1.5 hrs</td></tr>
+    <tr><td class="num">17</td><td>Ponytail for Natural Hair <span class="badge">Editorial Sleek</span><p class="mini" style="margin:2px 0 0">Glass-sleek molding of natural hair into a high or low bun, followed by seamless extension wrapping.</p></td><td class="price">₦5,000</td><td class="price">₦12,000</td><td>1.5 – 2 hrs</td></tr>
+    <tr><td class="num">18</td><td>Classic Sleek Ponytail<p class="mini" style="margin:2px 0 0">Professional sleek molding and ponytail installation with custom swooped edge detailing.</p></td><td class="price">₦3,500</td><td class="price hi">—</td><td>1 hr</td></tr>
+    <tr><td class="num">19</td><td>Crochet Installation<p class="mini" style="margin:2px 0 0">Cornrow foundation with seamless latch-hook crochet installation of pre-braided, twisted, or curl extensions.</p></td><td class="price">₦5,000</td><td class="price">₦12,000</td><td>2 – 2.5 hrs</td></tr>
+  </table>
+
+  <h4>05 · Bespoke Bridal Styling</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Home visit</th><th>Duration</th></tr>
+    <tr><td class="num">20</td><td>Bespoke Bridal Hair Styling <span class="badge">Signature Bridal</span><p class="mini" style="margin:2px 0 0">Complete bridal hair experience including trial preview, luxury accessories anchoring, veil placement, and all-day stability.</p></td><td class="price">₦50,000</td><td class="price">₦60,000</td><td>Full Consultation + Event Care</td></tr>
+  </table>
+
+  <h4>06 · Hair Care, Wash &amp; Heat Treatments</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Gen · Elec</th><th>Duration</th></tr>
+    <tr><td class="num">21</td><td>Hair Relaxing &amp; Drying<p class="mini" style="margin:2px 0 0">Gentle chemical relaxer application, scalp protective neutralizing shampoo, moisture mask, and hooded drying.</p></td><td class="price">₦2,000</td><td class="price">Gen ₦3,000 <span class="hi">· Elec ₦2,000</span></td><td>1.5 hrs</td></tr>
+    <tr><td class="num">22</td><td>Clarifying Wash &amp; Blow Dry<p class="mini" style="margin:2px 0 0">Dual-action scalp clarifying wash, deep nourishing rinse, and temperature-controlled blowout.</p></td><td class="price">₦1,500</td><td class="price">Gen ₦2,000 <span class="hi">· Elec ₦1,500</span></td><td>45 mins</td></tr>
+    <tr><td class="num">23</td><td>Hair Coloring (On Head) <span class="badge gold">Custom Color</span><p class="mini" style="margin:2px 0 0">Professional single-process or accent hair coloring on natural hair with moisture-lock gloss treatment.</p></td><td class="price">₦10,000</td><td class="price hi">—</td><td>2 hrs</td></tr>
+  </table>
+
+  <h4>07 · Children's Styling &amp; Beauty Add-ons</h4>
+  <table class="menu">
+    <tr><th>#</th><th>Service</th><th>Salon</th><th>Home visit</th><th>Duration</th></tr>
+    <tr><td class="num">24</td><td>Children's Braids<p class="mini" style="margin:2px 0 0">Patience-centered, low-tension protective braiding for young girls, accented with beads or colorful cords.</p></td><td class="price">₦5,000</td><td class="price">₦10,000</td><td>2.5 – 3 hrs</td></tr>
+    <tr><td class="num">25</td><td>Children's Weaving<p class="mini" style="margin:2px 0 0">Soft, gentle scalp cornrows designed specifically for delicate hair textures and sensitive young scalps.</p></td><td class="price">₦2,500</td><td class="price hi">—</td><td>1.5 hrs</td></tr>
+    <tr><td class="num">26</td><td>Strip Lash Installation<p class="mini" style="margin:2px 0 0">Flawless strip lash placement with hypoallergenic, waterproof adhesive for a natural eye lift.</p></td><td class="price">₦500</td><td class="price hi">—</td><td>15 mins</td></tr>
+    <tr><td class="num">27</td><td>Gel Polish Application <span class="badge">Popular Add-on</span><p class="mini" style="margin:2px 0 0">Nail cuticle prep, shaping, and high-gloss LED-cured gel polish with up to 3 weeks of chip-resistant wear.</p></td><td class="price">₦3,500</td><td class="price hi">—</td><td>45 mins</td></tr>
+    <tr><td class="num">28</td><td>Classic Nail Polish<p class="mini" style="margin:2px 0 0">Clean cuticle buffing, nail trimming, and dual-coat application of high-pigment nail lacquer.</p></td><td class="price">₦700</td><td class="price hi">—</td><td>25 mins</td></tr>
+  </table>
+
+  <div class="notice"><b>Note:</b> The home page Services preview button reads "Official Price Menu (23 Services)" but the actual menu on this page lists <b>28 services</b> (categories 01–07 above). Recommend confirming which number is correct so all pages agree.</div>
+
+  <div class="block alt">
+    <p class="mini"><span class="lbl plum">Salon policies footnote (shown under menu):</span></p>
+    <p><b>Power Continuity:</b> Thermal heat treatments (hair drying, wig curling &amp; press) feature dual rates. Our studio generator runs whenever public power is interrupted.</p>
+    <p><b>VIP Home Appointments:</b> Home visits are available across Uyo and surrounding Akwa Ibom areas. Travel rates reflect transport logistics and one-on-one dedicated time.</p>
+    <p><b>Bridal &amp; Special Events:</b> For entire bridal parties, interstate travel to Calabar, Port Harcourt, or Lagos, contact Comfort directly via WhatsApp for a tailored invoice.</p>
+    <p class="mini"><span class="chip">Book An Appointment</span> <span class="chip">Chat With Comfort</span> — "Ready to schedule your hair appointment? Select any style above or send your custom inspiration photo directly."</p>
+  </div>
+
+  <h3>3.4 Special Arrangements Banner</h3>
+  <div class="block rose">
+    <p class="lbl plum">SPECIAL ARRANGEMENTS</p>
+    <p class="serif" style="font-size:16px; color:#211B22"><b>Need Something Out of The Ordinary?</b></p>
+    <p>Emergency wig revamp shipped to another state, or on-location bridal styling for your wedding party — let us know and we will arrange it.</p>
+    <p class="mini"><span class="chip">Book An Appointment</span> <span class="chip">Direct WhatsApp Discussion</span></p>
+  </div>
+
+  <!-- ================= GALLERY ================= -->
+  <h2 class="sec pagebreak">4. Gallery Page</h2>
+
+  <div class="block alt">
+    <p class="lbl plum">THE STUDIO GALLERY · CRAFT ARCHIVE</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Don't Take Our Word For It.</b></p>
+    <p>Real work from real appointments, bridal looks, braids, wigs and locs finished in our Uyo studio and destination bridal suites. Judge the line in the photos, then book yours.</p>
+  </div>
+
+  <div class="block">
+    <p class="mini"><span class="lbl plum">Grid:</span> 20 authentic brand photos (14 gallery shots + 6 work-carousel shots), freshly shuffled on every page load. Per your direction tiles are <b>pure photos</b> — no numbered labels or captions; a zoom icon appears on hover. Clicking opens a lightbox.</p>
+    <p class="mini"><span class="lbl plum">Lightbox:</span> photo + <b>Book This Look</b> button and the line <i>"Mention this reference during appointment booking."</i> (Title/studio captions removed per your direction.)</p>
+  </div>
+
+  <div class="block dark">
+    <p class="ew">CUSTOM INSPIRATION</p>
+    <p class="serif" style="font-size:16px; color:#fff"><b>Have A Specific Style In Mind?</b></p>
+    <p>You are welcome to bring personal Pinterest references or Instagram photos. During your private consultation, Comfort tailors the technique to your hair density and face profile.</p>
+    <p class="mini"><span class="ew">CTA:</span> <b style="color:#fff">Book Your Appointment</b> &nbsp;|&nbsp; <span style="color:#AFA2B3">Send Reference on WhatsApp</span></p>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <h2 class="sec pagebreak">5. About Page</h2>
+
+  <div class="block rose">
+    <p class="lbl plum">ABOUT COMPREMIER'S TOUCH · UYO</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>The Hands Behind The Touch.</b></p>
+    <p class="serif" style="color:#3D1E43"><i>"We built Compremier's Touch around a quiet standard: great hair should never be rushed, and it should always feel deeply personal. Hair, treated as craft."</i></p>
+    <p>In an era where many salons prioritize fast seat turnover over hair longevity, Compremier's Touch was founded on 6 Effiong Ukpong Street on a single standard: hair gets the time it needs, and the work is finished properly.</p>
+  </div>
+  <div class="block">
+    <p class="mini"><b class="serif" style="color:#211B22;font-size:14px">Comfort Obot</b><br /><span class="lbl plum">FOUNDER &amp; CEO · COMPREMIER'S TOUCH</span><br /><span class="mini">Uyo, Akwa Ibom</span></p>
+  </div>
+
+  <h3>Our Craft Values — Four Guiding Pillars</h3>
+  <p class="mini">Every appointment adheres to four non-negotiable principles that protect your edges, your scalp, and your peace of mind.</p>
+  <div class="reflist">
+    <div class="block"><p class="lbl plum">PILLAR 01</p><p class="serif" style="font-size:14px"><b>Heritage &amp; Dignity</b></p><p>Your hair is both cultural heritage and high art. It shouldn't be pulled under painful scalp tension or rushed against the clock — it should be handled with the respect living hair and personal expression carry.</p></div>
+    <div class="block"><p class="lbl plum">PILLAR 02</p><p class="serif" style="font-size:14px"><b>Clean Scalp Geometry</b></p><p>Specializing in feed-in knotless braids, bridal updos, wig reconstructions, and organic loc maintenance, our techniques emphasize razor-sharp partings, balanced weight distribution, and styles that hold their shape.</p></div>
+    <div class="block"><p class="lbl plum">PILLAR 03</p><p class="serif" style="font-size:14px"><b>Personalized Consultation</b></p><p>We listen first. Before parting a single braid or revamping a single lace, we ask about your routine, your upcoming event, and your scalp sensitivity. Every appointment is custom-matched to your face and lifestyle.</p></div>
+    <div class="block"><p class="lbl plum">PILLAR 04</p><p class="serif" style="font-size:14px"><b>What You Can Expect</b></p><ul class="tight"><li>A peaceful, uncrowded, private appointment environment.</li><li>Gentle, zero-headache tension that protects your hairline.</li><li>Honest styling advice and tailored at-home care instructions.</li></ul></div>
+  </div>
+
+  <div class="block dark">
+    <p class="ew">THE PHYSICAL EXPERIENCE</p>
+    <p class="serif" style="font-size:16px; color:#fff"><b>The Studio on Effiong Ukpong St.</b></p>
+    <p>Step into our private studio in Uyo and the noise of the day stops. There are no competing loudspeakers or overcrowded waiting benches. You receive one-on-one focus from start to finish.</p>
+    <p><b style="color:#fff">Power Guarantee:</b> <span style="color:#AFA2B3">Dedicated standby generator guarantees unbroken appointments.</span></p>
+    <p><b style="color:#fff">Private Suite:</b> <span style="color:#AFA2B3">One-on-one chair booking for maximum discretion and calm.</span></p>
+    <p class="mini"><span class="ew">CTA:</span> <b style="color:#fff">Reserve Your Chair</b></p>
+  </div>
+
+  <div class="block alt">
+    <p class="lbl plum">READY TO BOOK YOUR LOOK?</p>
+    <p class="serif" style="font-size:16px; color:#211B22"><b>Experience The Touch Firsthand.</b></p>
+    <p>Book an appointment and see why clients in Uyo, Lagos, and beyond keep coming back to Compremier's Touch.</p>
+    <p class="mini"><span class="chip">Book An Appointment</span> <span class="chip">View Full Price Menu</span></p>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <h2 class="sec pagebreak">6. Contact Us Page</h2>
+
+  <div class="block alt">
+    <p class="lbl plum">STUDIO CONCIERGE · APPOINTMENTS &amp; INQUIRIES</p>
+    <p class="serif" style="font-size:18px; color:#211B22"><b>Tell Us Your Date. We'll Handle The Rest.</b></p>
+    <p>Send your look, your date and your budget. Comfort confirms availability, price and a deposit within hours, so you book with zero guesswork.</p>
+  </div>
+
+  <div class="reflist">
+    <div class="block"><p class="lbl" style="color:#25D366">FASTEST RESPONSE</p><p class="serif" style="font-size:14px"><b>WhatsApp Direct</b></p><p>Send your hair reference photos or ask quick questions about availability.</p><p class="mini">Link: Chat on WhatsApp →</p></div>
+    <div class="block"><p class="lbl plum">DIRECT VOICE</p><p class="serif" style="font-size:14px"><b>Call Studio Line</b></p><p>Speak with Comfort directly between 8:00 AM and 7:00 PM.</p><p class="mini">Link: 0708 303 9399 →</p></div>
+    <div class="block"><p class="lbl">VISIT THE STUDIO</p><p class="serif" style="font-size:14px"><b>Uyo Location</b></p><p>6 Effiong Ukpong St, Uyo 520103, Akwa Ibom, Nigeria. Dedicated client parking available.</p><p class="mini">Link: Google Maps Directions →</p></div>
+  </div>
+
+  <h3>Reservation Request Form</h3>
+  <div class="block rose">
+    <p class="lbl plum">RESERVATION REQUEST FORM</p>
+    <p class="serif" style="font-size:15px; color:#211B22"><b>Schedule An Appointment</b></p>
+    <p>Please enter your details below, then press submit — your request opens pre-filled in WhatsApp for instant confirmation.</p>
+    <p class="mini"><b>Fields:</b></p>
+    <ul class="tight">
+      <li><b>Your Full Name *</b> (placeholder: e.g. Bridget David)</li>
+      <li><b>Service Desired *</b> — dropdown options: Bridal Hair (₦50k) / Knotless Braids (₦10k / ₦20k home) / Coco / Micro Twists (₦12k) / Ghana Weaving Shuku / All-Back / Wig Revamp &amp; Restoration (₦8k) / Custom Wig Construction (₦6k) / Beginners Locs (₦20k) / Children's Braids / Weaving / Other Custom Consultation</li>
+      <li><b>Preferred Date</b> (date picker)</li>
+      <li><b>Hair Notes / Inspiration (Optional)</b> — placeholder: "Tell us about your hair length, density, wedding date, or whether you need VIP home service..."</li>
+    </ul>
+    <p class="mini"><span class="chip">Open WhatsApp With My Request</span> · helper text: "Comfort replies within 24 hours. No payment now — the 30% deposit only locks your date." · optional link: "Prefer WhatsApp? Message Comfort directly"</p>
+    <div class="notice" style="margin-bottom:0">Success screen: <b>"Almost There — Press Send in WhatsApp."</b> — "Your request for [service] is now open in WhatsApp. Tap send to deliver it to the studio, or use the button below to reopen the chat." Buttons: <b>Confirm Instant on WhatsApp</b> / Submit Another Request.</div>
+  </div>
+
+  <div class="block dark">
+    <p class="ew">SALON CONCIERGE</p>
+    <p><b style="color:#fff">6 Effiong Ukpong St, Uyo 520103, Akwa Ibom State, Nigeria</b> · <span style="color:#C4B5C8">Uyo 520103, Akwa Ibom State, Nigeria</span></p>
+    <p><b style="color:#fff">0708 303 9399</b> · <span style="color:#C4B5C8">Direct Stylist Line</span></p>
+    <p><b style="color:#fff">Open · Closes 5 PM</b> · <span style="color:#C4B5C8">Monday – Saturday: 9:00 AM – 5:00 PM · Closed Sunday</span></p>
+    <p style="color:#C4B5C8"><b style="color:#fff">Appointments Only:</b> Prior booking guarantees private chair allocation and zero waiting times.</p>
+  </div>
+
+  <div class="block">
+    <p class="serif" style="font-size:14px"><b>Directions &amp; Parking</b></p>
+    <p>Located off Aka Road on 6 Effiong Ukpong Street, Uyo. Secure street-level parking is provided directly in front of the studio suite.</p>
+    <p class="mini">Link: Open in Google Maps → (with embedded map of: 6 Effiong Ukpong St, Uyo 520103, Akwa Ibom, Nigeria)</p>
+  </div>
+
+  <h3>Studio Etiquette &amp; Appointment Policies</h3>
+  <div class="reflist">
+    <div class="block alab"><p class="serif" style="font-size:13px"><b>Booking Commitment</b></p><p>A 30% advance deposit secures your calendar slot. Balance is settled upon completion via bank transfer or cash.</p></div>
+    <div class="block alab"><p class="serif" style="font-size:13px"><b>Rescheduling &amp; Grace</b></p><p>We understand schedules change. Please notify us at least 24 hours in advance to transfer your deposit to an alternate date.</p></div>
+    <div class="block alab"><p class="serif" style="font-size:13px"><b>VIP Destination Travel</b></p><p>For interstate bridal assignments in Calabar, Port Harcourt, or Lagos, transport and lodging are arranged during consultation.</p></div>
+  </div>
+
+  <!-- ================= BOOKING MODAL ================= -->
+  <h2 class="sec pagebreak">7. Booking Modal <span class="chip">opens from any "Book" button</span></h2>
+
+  <div class="block alt">
+    <p class="lbl plum">COMPREMIER'S TOUCH · UYO</p>
+    <p class="serif" style="font-size:15px; color:#211B22"><b>Request An Appointment</b></p>
+    <p>Tell us about your desired style and schedule. We will confirm your session with care.</p>
+    <p class="mini"><b>Fields:</b></p>
+    <ul class="tight">
+      <li><b>Full Name *</b> (placeholder: e.g. Idara Bassey)</li>
+      <li><b>Service of Interest *</b> — full price-menu list grouped: Braids &amp; Twists / Ghana Weaving &amp; Cornrows / Wigs &amp; Revamping / Natural Hair &amp; Locs / Bridal &amp; Occasion / Hair Care, Wash &amp; Heat Styling / Kids &amp; Beauty Add-ons (each "from ₦…")</li>
+      <li><b>Location Preference</b> — toggle: <b>In-Studio (Salon Uyo)</b> / <b>VIP Home Service</b></li>
+      <li><b>Preferred Date</b> (date picker)</li>
+      <li><b>Preferred Time Slot</b> — Morning 09:00 AM / Morning 11:00 AM / Afternoon 01:00 PM / Late Afternoon 03:00 PM</li>
+      <li><b>Style Details or Notes (Optional)</b> — placeholder: "Share details like desired length, wedding date, or wig condition..."</li>
+    </ul>
+    <p class="mini"><span class="chip">Send Request via WhatsApp</span> · helper: "Comfort replies within 24 hours. No payment now — the 30% deposit only locks your date." · link: "Need immediate confirmation? Chat directly on WhatsApp"</p>
+    <div class="notice" style="margin-bottom:0">Success screen: <b>"Almost There, [Name]"</b> — "Your [service] request is now open in WhatsApp. Press Send to confirm — or use the button below to reopen the chat." Buttons: <b>Confirm on WhatsApp Now</b> / Close.</div>
+  </div>
+
+  <!-- ================= FAQ ================= -->
+  <h2 class="sec pagebreak">8. FAQ Section <span class="chip">home page bottom</span></h2>
+
+  <div class="block alt">
+    <p class="lbl plum">CLIENT INQUIRIES &amp; GUIDANCE</p>
+    <p class="serif" style="font-size:17px; color:#211B22"><b>Frequently Asked <i>Questions</i></b></p>
+    <p>Everything you need to know about reserving your appointment, getting your hair ready, and our studio standards.</p>
+    <p class="mini">Filter tabs: All Queries · Booking &amp; Dates · Preparation &amp; Hair Prep · Studio Policies</p>
+  </div>
+
+  <h3>Booking &amp; Dates</h3>
+  <div class="block">
+    <p class="qmark">Q: How far in advance should I book my bridal hair styling or routine session?</p>
+    <p>A: For bridal and wedding party bookings, we recommend reserving your date 4 to 8 weeks in advance to guarantee date exclusivity and schedule a comprehensive bridal hair trial. For routine studio services such as knotless braids, loc retwists, or lace wig installations, booking 3 to 7 days in advance ensures your preferred time slot.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: Is a deposit required to confirm my appointment?</p>
+    <p>A: Yes. A modest commitment deposit (30% for routine studio appointments and 50% for bridal packages) is required to secure your selected date and artist. Your remaining balance is settled conveniently upon completion of your styling session.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: Do you travel for destination weddings or on-location bridal glam?</p>
+    <p>A: Absolutely. Compremier's Touch regularly travels across Akwa Ibom State (Eket, Ikot Ekpene, Oron) and interstate to Port Harcourt, Calabar, Abuja, and Lagos for on-location bridal preparation and full-day wedding accompaniment. Travel and lodging arrangements are transparently quoted during your initial consultation.</p>
+  </div>
+
+  <h3>Preparation &amp; Hair Prep</h3>
+  <div class="block">
+    <p class="qmark">Q: How should I prepare my natural hair before arriving at the studio?</p>
+    <p>A: Please arrive with your hair freshly shampooed, thoroughly detangled, blown out straight (free of heavy oils or solid pomades), and 100% dry. If you would prefer in-studio washing, clarifying scalp detox, and blow-drying, simply add our wash service when booking.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: What is the timeline and procedure for wig revamp and lace customization?</p>
+    <p>A: Wigs must be dropped off at our Uyo studio at least 3 to 5 working days before your desired installation or pickup date. This grants sufficient time for clarifying washes, deep conditioning steam treatments, lace knot bleaching, precise hairline plucking, and custom heat sculpting.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: Do you provide extension hair and attachments, or should I bring my own?</p>
+    <p>A: You are welcome to bring your preferred braiding extensions (such as X-Pression or Darling), or purchase our in-studio selection of pre-stretched premium braiding hair, human hair curls for bohemian styles, and HD lace caps for maximum convenience.</p>
+  </div>
+
+  <h3>Studio Policies</h3>
+  <div class="block">
+    <p class="qmark">Q: What is your cancellation and rescheduling policy?</p>
+    <p>A: We understand unexpected schedule adjustments happen. Routine studio appointments may be rescheduled without forfeiture of deposit when notified at least 24 hours in advance. For bridal bookings, deposits are transferable to a new date with at least 14 days' written notice.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: What is your studio policy on punctuality and late arrivals?</p>
+    <p>A: To ensure every client enjoys an uninterrupted, tranquil styling experience, we offer a 15-minute grace period. Arriving more than 20 minutes late may require modifying your styling plan or rescheduling to avoid delaying subsequent appointments.</p>
+  </div>
+  <div class="block">
+    <p class="qmark">Q: Do you provide aftercare guidance and touch-up sessions?</p>
+    <p>A: Yes. Every client receives personalized maintenance recommendations, satin bonnet tips, and scalp hydration guidelines. Touch-up sessions for braids perimeter, loc root maintenance, and lace frontal re-gluing are gladly scheduled within 3 to 4 weeks.</p>
+  </div>
+
+  <div class="block goldb">
+    <p class="serif" style="font-size:14px"><b>Have a bridal or styling question?</b></p>
+    <p>Chat directly with our lead artist on WhatsApp for immediate date availability and custom consultations.</p>
+    <p class="mini"><span class="chip" style="background:#25D366;color:#fff">WhatsApp Us</span> <span class="chip" style="background:#3D1E43;color:#fff">Book Now</span></p>
+  </div>
+
+  <!-- ================= FLAGS ================= -->
+  <h2 class="sec pagebreak">9. Items Flagged During Extract <span class="chip">check with owner</span></h2>
+
+  <div class="review-flag"><b>1. Service count mismatch.</b> Home preview button says "Official Price Menu (23 Services)" — the price menu lists <b>28 services</b>. Confirm which count should be used.</div>
+  <div class="review-flag"><b>2. Deposit percentage inconsistency.</b> Price menu + both forms say "30% deposit" (and contact policy says "30% advance deposit"); the FAQ says "30% for routine studio appointments and 50% for bridal packages." Confirm the bridal hand to keep all touchpoints consistent.</div>
+  <div class="review-flag"><b>3. Phone hours vs studio open hours.</b> Contact card says "Speak with Comfort directly between 8:00 AM and 7:00 PM", while studio hours everywhere else are 9:00 AM – 5:00 PM (weekdays). Confirm whether phone availability differs from studio hours.</div>
+  <div class="review-flag"><b>4. Bout mention of a "booking deposit" in the rate menu legend ("Booking deposit: 30% to secure calendar slot").</b> Consistent with items above.</div>
+  <div class="review-flag"><b>5. Craft card price "Knotless Braids — from ₦8,000" on home.</b> Price menu lists Knotless at ₦10,000 (salon) / ₦20,000 (home). Clarify the "from ₦8,000" figure (possibly referencing Regular Braids ₦8,000) so brows don't under-quote.</div>
+  <div class="review-flag"><b>6. Reviewer "Verified Client" is displayed without a real name.</b> If the owner can provide the actual name, swap it in.</div>
+  <div class="review-flag"><b>7. Work carousel internal labels</b> (e.g. "Regal Ceremony Hair — Signature Bridal") are only site metadata now that captions were removed on your direction — no visible text on tiles.</div>
+
+  <div class="footline">
+    <p><b>End of document.</b> Generated from the live site source (src/) on 23 Sep 2026 — copy is byte-for-byte what renders on the site. Send back the marked PDF (or reply with corrections) and we will apply them before backend wiring.</p>
+    <p class="mini">Compremier's Touch · 6 Effiong Ukpong St, Uyo · 0708 303 9399 · wa.me/2347083039399</p>
+  </div>
+</div>
+
+</body>
+</html>
