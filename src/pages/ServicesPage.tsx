@@ -24,21 +24,21 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
               SERVICES & CRAFT DISCIPLINES
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[62px] text-[#211B22] font-bold leading-tight">
-              Know The Look. Know The Price. Know Your Date.
+              Hair Services for Every Look.
             </h1>
             <p className="text-base sm:text-lg text-[#615963] leading-relaxed font-medium">
-              Set rates for every service, trial sessions before your big day, and a deposit that locks your date. You'll know exactly what you're booking before you book.
+              From bridal styling to braids, wig revamp, locs, and home service, here is everything we offer and what it costs.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-medium text-[#211B22]">
               <span className="bg-white/80 border border-[#DDD3C9] px-4 py-2 rounded-full shadow-2xs">
-                Private Studio Suite in Uyo
+                Studio in Uyo
               </span>
               <span className="bg-white/80 border border-[#DDD3C9] px-4 py-2 rounded-full shadow-2xs">
-                Interstate Wig Delivery Available
+                Nationwide Wig Delivery
               </span>
               <span className="bg-white/80 border border-[#DDD3C9] px-4 py-2 rounded-full shadow-2xs">
-                VIP Home Service & Bridal Travel
+                Home Service Available
               </span>
             </div>
           </Reveal>
@@ -52,13 +52,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 space-y-24">
           <div className="text-left space-y-3 max-w-2xl border-l-2 border-[#3D1E43] pl-4 sm:pl-6">
             <span className="text-[11px] uppercase tracking-[0.2em] text-[#716A72] font-bold block">
-              TECHNIQUE DEEP DIVE
+              OUR SERVICES
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#211B22] font-normal">
-              What Each Service Includes
+              What We Can Do for You
             </h2>
             <p className="text-xs sm:text-sm text-[#716A72] leading-relaxed">
-              What to expect during our most-requested studio appointments.
+              A closer look at the services we offer and what to expect.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                 {/* What the experience includes */}
                 <div className="space-y-2.5 pt-2">
                   <span className="text-xs uppercase tracking-wider text-[#211B22] font-semibold block">
-                    What The Experience Includes:
+                    What's included:
                   </span>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#211B22]">
                     {service.details.map((detail, idx) => (
@@ -144,7 +144,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                     {service.duration && (
                       <div className="flex items-center gap-1.5 text-xs text-[#716A72]">
                         <Clock className="w-3.5 h-3.5 text-[#3D1E43]" />
-                        <span>Estimated duration: {service.duration}</span>
+                        <span>Estimated time: {service.duration}</span>
                       </div>
                     )}
                     <p className="text-xs font-semibold text-[#3D1E43]">
@@ -160,7 +160,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                       Book This Craft
                     </button>
                     <a
-                      href={`https://wa.me/2347083039399?text=${encodeURIComponent(
+                      href={`https://wa.me/2347083039399-text=${encodeURIComponent(
                         `Hi Compremier's Touch, I'd like to enquire about ${service.name}.`
                       )}`}
                       target="_blank"
@@ -191,7 +191,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
             SPECIAL ARRANGEMENTS
           </span>
           <h3 className="font-serif text-3xl sm:text-4xl text-[#211B22] font-normal">
-            Need Something Out of The Ordinary?
+            Need Something Out of The Ordinary-
           </h3>
           <p className="text-sm sm:text-base text-[#716A72] leading-relaxed">
             Emergency wig revamp shipped to another state, or on-location bridal styling for your wedding party — let us know and we will arrange it.
@@ -210,7 +210,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#211B22] hover:text-[#3D1E43] px-4 py-3"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-              <span>Direct WhatsApp Discussion</span>
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>

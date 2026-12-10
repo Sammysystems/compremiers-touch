@@ -259,7 +259,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   Send Request via WhatsApp
                 </button>
                 <p className="text-[11px] text-[#716A72] text-center mt-2.5 leading-relaxed">
-                  Comfort replies within 24 hours. No payment now — the 30% deposit only locks your date.
+                  Comfort replies within 24 hours. A 50% deposit confirms in-studio bookings (70% for bridal).
                 </p>
               </div>
 

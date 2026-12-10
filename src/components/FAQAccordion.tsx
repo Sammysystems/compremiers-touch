@@ -144,7 +144,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
         <div className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#FAF7F3] border border-[#E6E0E6] flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="space-y-1">
             <h4 className="font-serif text-lg font-bold text-[#211B22] flex items-center justify-center sm:justify-start gap-2">
-              <span>Have a bridal or styling question?</span>
+              <span>Have a bridal or styling question-</span>
             </h4>
             <p className="text-xs sm:text-sm text-[#716A72]">
               Chat directly with our lead artist on WhatsApp for immediate date availability and custom consultations.

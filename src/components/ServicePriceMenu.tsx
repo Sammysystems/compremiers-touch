@@ -117,7 +117,7 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
                         </p>
                         {item.duration && (
                           <span className="text-[11px] text-[#C4B5C8]/80 block pt-0.5">
-                            Duration: ~{item.duration}
+                            Estimated time: ~{item.duration}
                           </span>
                         )}
                       </div>
@@ -137,7 +137,7 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
                           {item.homePrice ? (
                             <div className="text-xs text-[#D8C5DC]">
                               {formatNaira(item.homePrice)}{' '}
-                              <span className="text-[10px] text-[#AFA2B3]">home visit</span>
+                              <span className="text-[10px] text-[#AFA2B3]">home service</span>
                             </div>
                           ) : null}
 
@@ -190,9 +190,9 @@ export const ServicePriceMenu: React.FC<ServicePriceMenuProps> = ({ onOpenBookin
           </div>
 
           <div className="space-y-2">
-            <h5 className="font-serif text-sm text-white font-medium">VIP Home Appointments</h5>
+            <h5 className="font-serif text-sm text-white font-medium">Home Service Appointments</h5>
             <p className="leading-relaxed text-[#AFA2B3]">
-              Home visits are available across Uyo and surrounding Akwa Ibom areas. Travel rates reflect transport logistics and one-on-one dedicated time.
+              Home service is available across Uyo and surrounding Akwa Ibom areas. Travel rates cover transport and dedicated one-on-one time.
             </p>
           </div>
 

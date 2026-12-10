@@ -3,9 +3,10 @@ import { ServiceItem, ReviewItem, GalleryItem, FaqItem, PriceListItem } from '..
 export const BUSINESS_INFO = {
   name: "COMPREMIER'S TOUCH",
   legalName: "Compremier's Touch Beauty Studio",
-  descriptor: "Bridal Hair · Braids · Wig Revamp · Beauty",
-  businessType: "Beauty Salon / Hair Artistry Studio",
-  tagline: "Your hair is treated as craft.",
+  descriptor: "Bridal Hair · Braids · Wig Revamp & Styling · Locs",
+  businessType: "Hair artistry and beauty studio",
+  tagline: "Look unique with your hair.",
+  owner: "Comfort Obot",
   phone: "0708 303 9399",
   phoneFormatted: "+234 708 303 9399",
   phoneTel: "tel:+2347083039399",
@@ -14,9 +15,10 @@ export const BUSINESS_INFO = {
   city: "Uyo, Akwa Ibom",
   googleRating: "4.8",
   googleReviewsCount: 50,
-  hours: "Monday – Saturday: 9:00 AM – 5:00 PM · Closed Sunday",
-  todayStatus: "Open · Closes 5 PM",
-  specialties: ["Bridal Styling", "Knotless Braids", "Wig Revamp & Melt", "Locs & Dreadlocks"]
+  hours: "Monday - Friday: 9:00 AM - 5:00 PM | Saturday: 10:00 AM - 5:00 PM | Sunday: Closed",
+  todayStatus: "Open for appointments",
+  delivery: "Nationwide hair and wig delivery available",
+  specialties: ["Bridal Hair Styling", "Braids", "Wig Revamp & Styling", "Loc Styling", "General Hair Styling"]
 };
 
 // Curated high-resolution authentic photography of Black women featuring hair artistry:
@@ -147,109 +149,109 @@ export const SERVICES_LIST: ServiceItem[] = [
     id: "bridal-styling",
     category: "bridal",
     name: "Bridal Hair Styling",
-    tagline: "Trials, secure placement, and on-day touch-ups.",
-    description: "From intimate civil ceremonies to traditional Nigerian wedding ceremonies and white wedding receptions, each bridal look is sculpted to honor your facial symmetry, wedding gown neckline, and personal poise.",
+    tagline: "Bridal styling, trials, and finishing that holds up through the day.",
+    description: "From traditional weddings to white weddings and civil ceremonies, we create bridal looks that suit your face, your outfit, and the kind of day you are having.",
     details: [
-      "In-depth bridal consultation & style exploration",
-      "Hair texture preparation, conditioning & scalp care",
-      "Trial session availability prior to the wedding date",
-      "Veil, crown, hair vine & tiara secure placement",
-      "Bridal morning on-site touch-up assurance"
+      "Bridal consultation and style planning",
+      "Hair preparation and conditioning before styling",
+      "Bridal trial session available before the wedding day",
+      "Veil, crown, and accessory placement",
+      "On-the-day support by arrangement"
     ],
-    duration: "3 – 4 Hours",
-    pricingNote: "Enquire for a bridal quote",
+    duration: "By appointment",
+    pricingNote: "From ?100,000 (bespoke bridal styling)",
     imageUrl: localShot('craft-bridal.jpg') ?? IMAGES.bridalPrimary,
     featured: true
-  },
+  },,
   {
     id: "braids-twists",
     category: "braids",
     name: "Braids & Twists",
-    tagline: "Knotless, goddess, and passion twists with scalp-friendly parting.",
-    description: "Braids should protect your hair and keep tension off your hairline and edges. Every line is parted with surgical precision, and styles finish with hydration and edge care so your edges stay settled and the style lasts.",
+    tagline: "Neat braids and twists, made to sit well and last.",
+    description: "From knotless braids to twists and cornrows, we focus on clean parting, neat finishing, and styles that feel comfortable from the start.",
     details: [
-      "Knotless Braids (Small, Smedium, Medium, Large)",
-      "Goddess Braids with luxury curly human hair tendrils",
-      "Passion Twists & Bohemian Senegalese Twists",
-      "Clean scalp hydration & edge treatment finishing",
-      "Lightweight weight distribution for maximum scalp comfort"
+      "Knotless braids and feed-in styles",
+      "Coco and micro twists",
+      "Kinky extension twists",
+      "Ghana weaving, stitch cornrows, and all-back styles",
+      "Neat parting and a comfortable finish"
     ],
-    duration: "4 – 6 Hours",
-    pricingNote: "Enquire for pricing & length options",
+    duration: "4 - 6 hours",
+    pricingNote: "From ?6,000 (in-studio)",
     imageUrl: localShot('craft-braids.jpg') ?? IMAGES.braidsPrimary,
     featured: false
-  },
+  },,
   {
     id: "wig-revamp-install",
     category: "wigs",
-    name: "Wig Revamp & Installation",
-    tagline: "Wash, detox, knot-bleach, pluck, and re-style to a fresh-out-the-bundle finish.",
-    description: "Breathe new life into your cherished luxury wigs. We wash, deep-detox, reconstruct, pluck, bleach knots, and style them to look fresh out of the bundle, completed with flawless glueless or adhesive installations.",
+    name: "Wig Revamp & Styling",
+    tagline: "Wash, revive, restyle, and get your wig looking good again.",
+    description: "If your wig needs a refresh, we can wash, treat, restyle, and bring it back to a clean, wearable finish. We also handle custom wig construction and styling.",
     details: [
-      "Deep clarifies, protein conditioning & steaming baths",
-      "Lace cleaning, knot bleaching & custom plucked hairline",
-      "Texture revival (Bone straight press, silk press, or curl redefine)",
-      "Glueless customization & secure elastic band fitting",
-      "Lace melt down with natural scalp illusion"
+      "Wig wash and revamp",
+      "Wig restyling, curling, or straightening",
+      "Custom wig construction (wigging)",
+      "Styling for a clean, natural finish",
+      "Pickup and delivery available for wig orders"
     ],
-    duration: "1 – 2 Days (Revamp) / 90 Mins (Install)",
-    pricingNote: "Enquire for revamping tiers & install",
+    duration: "Revamp: 3 - 4 days | Styling: 45 - 60 mins",
+    pricingNote: "From ?8,000 (revamp)",
     imageUrl: localShot('craft-wigs.jpg') ?? IMAGES.wigSilkMelt,
     featured: false
-  },
+  },,
   {
-    id: "locs-dreadlocks",
+    id: "locs-styling",
     category: "locs",
-    name: "Locs & Dreadlocks",
-    tagline: "Palm-roll retwists, interlocking, and clean starter grids.",
-    description: "Whether starting your locs or maintaining mature ones, we practice gentle palm-rolling, interlocking, and creative styling that respects the structural integrity of your hair.",
+    name: "Locs",
+    tagline: "Starter locs, retwists, and neat loc styling.",
+    description: "Whether you are starting locs or maintaining mature ones, we handle starter locs, retwists, and styling with care for your scalp and the health of your hair.",
     details: [
-      "Starter locs initiation & grid sectioning",
-      "Loc wash, residue detox & botanical oil nourishment",
-      "Precision retwist (Palm roll & interlocking options)",
-      "Editorial loc up-dos, barrels, ropes & bridal loc styling",
-      "Tension-free root management"
+      "Starter locs and sectioning",
+      "Loc retwist and maintenance",
+      "Loc styling for everyday or events",
+      "Care advice for healthy loc growth"
     ],
-    duration: "2 – 3.5 Hours",
-    pricingNote: "Enquire for consultation & retwist quote",
+    duration: "2 - 3.5 hours",
+    pricingNote: "From ?20,000 (starter locs)",
     imageUrl: localShot('craft-locs.jpg') ?? IMAGES.locsPrimary,
     featured: false
-  },
+  },,
   {
     id: "hair-care-treatments",
     category: "care",
-    name: "Hair Care & Scalp Therapy",
-    tagline: "Deep hydration, scalp detox, and protein repair before any install.",
-    description: "Great hair artistry starts with healthy natural hair underneath. We offer targeted restorative treatments that balance moisture, elasticity, and scalp circulation before any installation.",
+    name: "Natural Hair & Maintenance",
+    tagline: "Simple care that keeps your natural hair in good shape.",
+    description: "Good styling starts with healthy hair. We offer simple maintenance and natural hair care to keep your hair clean, neat, and ready for your next style.",
     details: [
-      "Micro-mist deep hydration steaming therapy",
-      "Scalp detox & clarifying tea tree exfoliation",
-      "Protein bond strengthening masks",
-      "Split-end dusting and perimeter trimming",
-      "Natural hair blowout with low-heat silk finishing"
+      "Relaxing and natural hair care",
+      "Silk press and neat finishing",
+      "Hair treatments and maintenance",
+      "Trim, wash, and style care",
+      "Scalp-friendly handling"
     ],
-    duration: "60 – 90 Mins",
-    pricingNote: "Enquire for treatment plans",
+    duration: "45 - 90 mins",
+    pricingNote: "From ?2,500 (in-studio)",
     imageUrl: localShot('craft-care.jpg') ?? IMAGES.handsCraft,
     featured: false
-  },
+  },,
   {
     id: "bespoke-addons",
     category: "addons",
-    name: "Add-Ons & Special Services",
-    tagline: "Interstate deliveries, on-location styling, and 24-hour rush revamps.",
-    description: "Specialized support accommodating client schedules, long-distance wig revamps shipped across Nigeria, and on-location service for high-profile events.",
+    name: "Home Service & Special Requests",
+    tagline: "Home service in Uyo and selected areas, plus nationwide wig delivery.",
+    description: "Need us to come to you, or want your wig handled without coming in twice? We offer home service in Uyo and selected surrounding areas, and we deliver wigs nationwide.",
     details: [
-      "Interstate wig delivery service (e.g. Lagos, Abuja, Port Harcourt deliveries)",
-      "On-location bridal party styling & travel arrangements",
-      "Emergency rush revamp turnarounds (24-hour service)",
-      "Bridal accessories styling & placement assistance"
+      "Home service within Uyo and selected surrounding areas",
+      "Nationwide wig delivery",
+      "Children's hair styling",
+      "Bridal and event styling by arrangement"
     ],
-    duration: "Flexible",
-    pricingNote: "Custom quote upon request",
+    duration: "By arrangement",
+    pricingNote: "Home service rates vary by location",
     imageUrl: localShot('craft-addons.jpg') ?? IMAGES.salonCraft,
     featured: false
   }
+
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
@@ -389,64 +391,64 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-booking-1",
     category: "booking",
     categoryLabel: "Booking",
-    question: "How far in advance should I book my bridal hair styling or routine session?",
-    answer: "For bridal and wedding party bookings, we recommend reserving your date 4 to 8 weeks in advance to guarantee date exclusivity and schedule a comprehensive bridal hair trial. For routine studio services such as knotless braids, loc retwists, or lace wig installations, booking 3 to 7 days in advance ensures your preferred time slot."
+    question: "How far in advance should I book?",
+    answer: "For bridal bookings, it is best to book 4 to 8 weeks ahead so we can plan your style and schedule a trial if you need one. For braids, wig revamp, locs, and other appointments, booking 3 to 7 days ahead is usually enough."
   },
   {
     id: "faq-booking-2",
     category: "booking",
     categoryLabel: "Booking",
-    question: "Is a deposit required to confirm my appointment?",
-    answer: "Yes. A modest commitment deposit (30% for routine studio appointments and 50% for bridal packages) is required to secure your selected date and artist. Your remaining balance is settled conveniently upon completion of your styling session."
+    question: "Do I need to pay a deposit?",
+    answer: "Yes. A 50% deposit is required to secure an in-studio appointment. For bridal bookings, a 70% deposit is required. The remaining balance is paid after your service is completed."
   },
   {
     id: "faq-booking-3",
     category: "booking",
     categoryLabel: "Booking",
-    question: "Do you travel for destination weddings or on-location bridal glam?",
-    answer: "Absolutely. Compremier's Touch regularly travels across Akwa Ibom State (Eket, Ikot Ekpene, Oron) and interstate to Port Harcourt, Calabar, Abuja, and Lagos for on-location bridal preparation and full-day wedding accompaniment. Travel and lodging arrangements are transparently quoted during your initial consultation."
+    question: "Do you offer home service?",
+    answer: "Yes. We offer home service in Uyo and selected surrounding areas. Home service rates vary by location, so send us a message on WhatsApp and we will confirm the price for your area."
   },
   {
     id: "faq-prep-1",
     category: "preparation",
     categoryLabel: "Preparation",
-    question: "How should I prepare my natural hair before arriving at the studio?",
-    answer: "Please arrive with your hair freshly shampooed, thoroughly detangled, blown out straight (free of heavy oils or solid pomades), and 100% dry. If you would prefer in-studio washing, clarifying scalp detox, and blow-drying, simply add our wash service when booking."
+    question: "How should I prepare for my appointment?",
+    answer: "Please come with your hair clean, detangled, and dry. If you need wash or prep added to your appointment, let us know when booking so we can plan the time."
   },
   {
     id: "faq-prep-2",
     category: "preparation",
     categoryLabel: "Preparation",
-    question: "What is the timeline and procedure for wig revamp and lace customization?",
-    answer: "Wigs must be dropped off at our Uyo studio at least 3 to 5 working days before your desired installation or pickup date. This grants sufficient time for clarifying washes, deep conditioning steam treatments, lace knot bleaching, precise hairline plucking, and custom heat sculpting."
+    question: "How long does a wig revamp take?",
+    answer: "Wig revamp usually takes 3 to 4 working days, depending on the style and condition of the wig. If you need it for a specific date, tell us early so we can confirm timing."
   },
   {
     id: "faq-prep-3",
     category: "preparation",
     categoryLabel: "Preparation",
-    question: "Do you provide extension hair and attachments, or should I bring my own?",
-    answer: "You are welcome to bring your preferred braiding extensions (such as X-Pression or Darling), or purchase our in-studio selection of pre-stretched premium braiding hair, human hair curls for bohemian styles, and HD lace caps for maximum convenience."
+    question: "Should I bring my own hair extensions?",
+    answer: "You can bring your own extensions, or ask us what is needed for your chosen style before your appointment."
   },
   {
     id: "faq-policy-1",
     category: "policies",
     categoryLabel: "Policies",
-    question: "What is your cancellation and rescheduling policy?",
-    answer: "We understand unexpected schedule adjustments happen. Routine studio appointments may be rescheduled without forfeiture of deposit when notified at least 24 hours in advance. For bridal bookings, deposits are transferable to a new date with at least 14 days' written notice."
+    question: "Can I reschedule my appointment?",
+    answer: "Yes. Please let us know at least 24 hours before your appointment so we can help you reschedule."
   },
   {
     id: "faq-policy-2",
     category: "policies",
     categoryLabel: "Policies",
-    question: "What is your studio policy on punctuality and late arrivals?",
-    answer: "To ensure every client enjoys an uninterrupted, tranquil styling experience, we offer a 15-minute grace period. Arriving more than 20 minutes late may require modifying your styling plan or rescheduling to avoid delaying subsequent appointments."
+    question: "What if I come late?",
+    answer: "Please try to come on time so we can give your hair the attention it needs. If you will be late, send us a message on WhatsApp."
   },
   {
     id: "faq-policy-3",
     category: "policies",
     categoryLabel: "Policies",
-    question: "Do you provide aftercare guidance and touch-up sessions?",
-    answer: "Yes. Every client receives personalized maintenance recommendations, satin bonnet tips, and scalp hydration guidelines. Touch-up sessions for braids perimeter, loc root maintenance, and lace frontal re-gluing are gladly scheduled within 3 to 4 weeks."
+    question: "Do you deliver wigs outside Uyo?",
+    answer: "Yes. We offer nationwide hair and wig delivery. Send us a message to confirm delivery details and timing."
   }
 ];
 
@@ -544,14 +546,14 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     homeAvailable: true,
     badge: "Precision Craft",
     duration: "1.5 - 2 hrs",
-    description: "Sharp, high-definition horizontal stitch lines engineered with surgical precision and neat edges."
+    description: "Sharp, clean stitch lines with neat edges and a smooth finish."
   },
   {
     id: "all-back-classic",
     name: "Classic All-Back",
     category: "weaving",
     categoryLabel: "Ghana Weaving",
-    salonPrice: 1500,
+    salonPrice: 2000,
     homeAvailable: false,
     duration: "45 mins",
     description: "Clean, flat foundational scalp braids tailored for under-wig prep or protective natural hair rest."
@@ -573,11 +575,11 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     name: "Wig Revamp & Restoration",
     category: "wigs",
     categoryLabel: "Wigs & Styling",
-    salonPrice: 8000,
+    salonPrice: 10000,
     homeAvailable: false,
     badge: "Client Favorite",
     duration: "3 - 4 days",
-    description: "Clarifying deep wash, protein steam bath, knot bleaching review, hairline re-plucking, and signature heat styling."
+    description: "Wash, treatment, restyling, and a clean finish to bring your wig back to life."
   },
   {
     id: "wigging-construction",
@@ -603,15 +605,15 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
   },
   {
     id: "wig-straightening",
-    name: "Wig Silk Straightening",
+    name: "Wig Straightening",
     category: "wigs",
     categoryLabel: "Wigs & Styling",
-    salonPrice: 2000,
+    salonPrice: 2500,
     genPrice: 3500,
-    electricityPrice: 2000,
+    electricityPrice: 2500,
     homeAvailable: false,
     duration: "45 mins",
-    description: "Glass-hair silk press treatment providing bone-straight sleekness, frizz immunity, and healthy luster."
+    description: "Straightening for a smooth, sleek finish. Generator and electric power rates shown."
   },
 
   // 4. NATURAL HAIR & LOC ARTISTRY
@@ -619,7 +621,7 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     id: "beginners-locs",
     name: "Beginners Locs (Starter Locs)",
     category: "natural",
-    categoryLabel: "Natural & Locs",
+    categoryLabel: "Natural Hair & Locs",
     salonPrice: 20000,
     homePrice: 35000,
     homeAvailable: true,
@@ -631,7 +633,7 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     id: "natural-hair-twist",
     name: "Natural Hair Twist",
     category: "natural",
-    categoryLabel: "Natural & Locs",
+    categoryLabel: "Natural Hair & Locs",
     salonPrice: 2000,
     homePrice: 5000,
     homeAvailable: true,
@@ -642,7 +644,7 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     id: "ponytail-natural-hair",
     name: "Ponytail for Natural Hair",
     category: "natural",
-    categoryLabel: "Natural & Locs",
+    categoryLabel: "Natural Hair & Locs",
     salonPrice: 5000,
     homePrice: 12000,
     homeAvailable: true,
@@ -654,17 +656,17 @@ export const OFFICIAL_PRICE_LIST: PriceListItem[] = [
     id: "ponytail-standard",
     name: "Classic Sleek Ponytail",
     category: "natural",
-    categoryLabel: "Natural & Locs",
-    salonPrice: 3500,
+    categoryLabel: "Natural Hair & Locs",
+    salonPrice: 5000,
     homeAvailable: false,
     duration: "1 hr",
-    description: "Professional sleek molding and ponytail installation with custom swooped edge detailing."
+    description: "A neat, sleek ponytail with a clean finish."
   },
   {
     id: "crochet-installation",
     name: "Crochet Installation",
     category: "natural",
-    categoryLabel: "Natural & Locs",
+    categoryLabel: "Natural Hair & Locs",
     salonPrice: 5000,
     homePrice: 12000,
     homeAvailable: true,

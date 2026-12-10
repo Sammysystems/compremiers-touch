@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
               </div>
             </div>
             <p className="text-sm text-white/80 max-w-sm leading-relaxed pt-1">
-              A private studio in Uyo for bridal hair, precision braids, wig revamping, and locs — with the care each service gets to take.
+              Hair styling in Uyo for bridal hair, neat braids, wig revamping, and locs, with care and a calm appointment experience.
             </p>
             <div className="pt-2 flex items-center gap-3">
               <a
@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
               Studio & Hours
             </p>
             <div className="space-y-2 text-sm text-white/80 leading-relaxed">
-              <p className="text-white font-medium">Walk-ins & Appointments Welcome</p>
+              <p className="text-white font-medium">Walk-ins welcome. Appointments recommended.</p>
               <p className="text-xs text-white/70">
                 {BUSINESS_INFO.hours}
               </p>

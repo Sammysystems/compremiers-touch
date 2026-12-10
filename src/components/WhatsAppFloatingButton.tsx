@@ -20,7 +20,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
             transition={{ duration: 0.2 }}
             className="bg-white text-[#211B22] text-xs font-medium py-2.5 px-4 rounded-2xl shadow-xl border border-[#E3D8CE] flex items-center gap-2.5 backdrop-blur-md"
           >
-            <span>Chat directly with Comfort</span>
+            <span>Chat with us on WhatsApp</span>
             <button
               onClick={(e) => {
                 e.stopPropagation();

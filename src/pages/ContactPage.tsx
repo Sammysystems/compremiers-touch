@@ -57,13 +57,13 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 FASTEST RESPONSE
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
-                <span>WhatsApp Direct</span>
+                <span>WhatsApp</span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/10 border border-[#25D366]/25 transition-transform duration-300 group-hover:scale-110">
                   <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
-                Send your hair reference photos or ask quick questions about availability.
+                For quick questions, price checks, or to send your style idea.
               </p>
               <div className="pt-2">
                 <a
@@ -84,13 +84,13 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 DIRECT VOICE
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
-                <span>Call Studio Line</span>
+                <span>Call Us</span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#3D1E43]/10 border border-[#3D1E43]/20 transition-transform duration-300 group-hover:scale-110">
                   <Phone className="w-4 h-4 text-[#3D1E43]" />
                 </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
-                Speak with Comfort directly between 8:00 AM and 7:00 PM.
+                Prefer to talk? Give us a call during business hours.
               </p>
               <div className="pt-2">
                 <a
@@ -109,13 +109,13 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                 VISIT THE STUDIO
               </span>
               <h3 className="font-serif text-xl font-normal text-[#211B22] flex items-center justify-between">
-                <span>Uyo Location</span>
+                <span>Visit the Studio</span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#716A72]/10 border border-[#716A72]/20 transition-transform duration-300 group-hover:scale-110">
                   <MapPin className="w-4 h-4 text-[#3D1E43]" />
                 </span>
               </h3>
               <p className="text-xs sm:text-sm text-[#716A72]">
-                {BUSINESS_INFO.address}, Uyo. Dedicated client parking available.
+                {BUSINESS_INFO.address}
               </p>
               <div className="pt-2">
                 <a
@@ -134,7 +134,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 2. THE INQUIRY SUITE & FORM: SOFT ROSEWATER TINT (#F6EFF4)   */}
+      {/* 2. BOOKING FORM                                             */}
       {/* ============================================================ */}
       <section className="w-full bg-[#F6EFF4] py-16 lg:py-24 border-b border-[#E8DCE5]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
@@ -222,10 +222,10 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                           id="contact-form-submit-btn"
                           className="w-full bg-[#3D1E43] hover:bg-[#2d1431] text-white font-semibold text-xs uppercase tracking-widest py-4 rounded-full transition-all cursor-pointer shadow-sm"
                         >
-                          Open WhatsApp With My Request
+                          Send Booking Request
                         </button>
                         <p className="text-[11px] text-[#716A72] text-center mt-2.5 leading-relaxed">
-                          Comfort replies within 24 hours. No payment now — the 30% deposit only locks your date.
+                          Comfort replies within 24 hours. A 50% deposit confirms in-studio bookings (70% for bridal).
                         </p>
                       </div>
 
@@ -320,7 +320,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
                       <Clock className="w-5 h-5 text-[#D8C5DC]" />
                     </span>
                     <div>
-                      <p className="font-serif text-base font-normal text-white">{BUSINESS_INFO.todayStatus}</p>
+                      <p className="font-serif text-base font-normal text-white">Open for appointments</p>
                       <p className="text-xs text-[#C4B5C8]">{BUSINESS_INFO.hours}</p>
                     </div>
                   </div>
@@ -328,7 +328,7 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
 
                 <div className="pt-4 border-t border-[#3E2145] text-xs text-[#C4B5C8] space-y-2">
                   <p className="leading-relaxed">
-                    <strong>Appointments Only:</strong> Prior booking guarantees private chair allocation and zero waiting times.
+                    <strong>Appointments recommended:</strong> Booking ahead helps us give you the best time and attention.
                   </p>
                 </div>
               </div>
@@ -336,10 +336,10 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
               {/* Map & Location Card */}
               <div className="bg-white rounded-3xl p-6 border border-[#E3D3E0] shadow-sm space-y-3">
                 <h4 className="font-serif text-base text-[#211B22] font-semibold">
-                  Directions & Parking
+                  Find Us
                 </h4>
                 <p className="text-xs text-[#716A72] leading-relaxed">
-                  Located off Aka Road on 6 Effiong Ukpong Street, Uyo. Secure street-level parking is provided directly in front of the studio suite.
+                  6 Effiong Ukpong Street, Uyo, Akwa Ibom, Nigeria.
                 </p>
                 <div className="overflow-hidden rounded-xl border border-[#E8E1D9]">
                   <iframe
@@ -369,29 +369,29 @@ export const ContactPage: React.FC<ContactPageProps> = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 3. STUDIO ETIQUETTE & APPOINTMENT POLICIES: WARM ALABASTER   */}
+      {/* 3. POLICIES                                                 */}
       {/* ============================================================ */}
       <section className="w-full bg-[#FAF7F3] py-16 lg:py-20 border-b border-[#E8E1D9]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-left text-xs text-[#716A72]">
             <div className="space-y-2">
-              <h5 className="font-serif text-sm font-semibold text-[#211B22]">Booking Commitment</h5>
+              <h5 className="font-serif text-sm font-semibold text-[#211B22]">Deposit Policy</h5>
               <p className="leading-relaxed">
-                A 30% advance deposit secures your calendar slot. Balance is settled upon completion via bank transfer or cash.
+                A 50% deposit is required to secure an in-studio appointment. For bridal bookings, a 70% deposit is required. The remaining balance is paid after your service is completed.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h5 className="font-serif text-sm font-semibold text-[#211B22]">Rescheduling & Grace</h5>
+              <h5 className="font-serif text-sm font-semibold text-[#211B22]">Rescheduling</h5>
               <p className="leading-relaxed">
-                We understand schedules change. Please notify us at least 24 hours in advance to transfer your deposit to an alternate date.
+                Please let us know at least 24 hours before your appointment if you need to reschedule.
               </p>
             </div>
 
             <div className="space-y-2">
-              <h5 className="font-serif text-sm font-semibold text-[#211B22]">VIP Destination Travel</h5>
+              <h5 className="font-serif text-sm font-semibold text-[#211B22]">Home Service & Delivery</h5>
               <p className="leading-relaxed">
-                For interstate bridal assignments in Calabar, Port Harcourt, or Lagos, transport and lodging are arranged during consultation.
+                We offer home service in Uyo and selected surrounding areas. We also deliver wigs nationwide. Send us a message to confirm availability for your location.
               </p>
             </div>
           </div>

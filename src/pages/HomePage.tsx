@@ -87,17 +87,17 @@ const CRAFT_SERVICES = [
     id: 'bridal',
     title: 'Bridal Artistry',
     price: '₦50,000',
-    description: 'Sculpted ceremony updos, bridal trial session & all-day support.',
+    description: 'Bridal styling, trials, and finishing that holds up through the day.',
     image: pickLocalCraft('bridal') ?? IMAGES.bridalPrimary,
     imageKey: 'craft-bridal',
     bookingService: 'Bespoke Bridal Hair Styling',
-    btnLabel: 'Reserve Session',
+    btnLabel: 'Book Bridal',
   },
   {
     id: 'braids',
     title: 'Knotless Braids',
     price: 'from ₦8,000',
-    description: 'Tension-free knotless, regular long braids & bohemian micro twists.',
+    description: 'Neat knotless braids, twists, and cornrows made to sit well and last.',
     image: pickLocalCraft('braids') ?? IMAGES.braidsPrimary,
     imageKey: 'craft-braids',
     bookingService: 'Knotless Braids',
@@ -107,7 +107,7 @@ const CRAFT_SERVICES = [
     id: 'wigs',
     title: 'Wig Revamp',
     price: '₦8,000',
-    description: 'Clarifying wash, deep fiber conditioning & silk-finish restyle.',
+    description: 'Wash, treat, restyle, and get your wig looking good again.',
     image: pickLocalCraft('wigs') ?? IMAGES.wigSilkMelt,
     imageKey: 'craft-wigs',
     bookingService: 'Wig Revamp & Restoration',
@@ -115,9 +115,9 @@ const CRAFT_SERVICES = [
   },
   {
     id: 'locs',
-    title: 'Beginners Locs',
+    title: 'Locs',
     price: '₦20,000',
-    description: 'Precision grid parting, coil foundation & botanical scalp care.',
+    description: 'Starter locs, retwists, and neat loc styling with scalp care in mind.',
     image: pickLocalCraft('locs') ?? IMAGES.locsPrimary,
     imageKey: 'craft-locs',
     bookingService: 'Beginners Locs (Starter Locs)',
@@ -208,8 +208,8 @@ const TRUST_VALUES = [
   {
     id: 'studio',
     icon: MirrorIcon,
-    title: 'Private Studio Experience',
-    description: 'One chair at a time, no competing loudspeakers, and a standby generator that keeps appointments running.',
+    title: 'Calm, One-on-One Care',
+    description: 'One client at a time, steady power, and a calm space where your appointment gets full attention.',
     border: '',
   },
 ];
@@ -227,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           title="Your Hair."
           highlight="Your Signature."
           description="At Compremier's Touch, we give you a look that's yours alone, a signature no one else can copy, and the confidence to let it speak first."
-          servicesLine="Bridal Hair · Knotless Braids · Wig Restoration · Locs"
+          servicesLine="Bridal Hair | Knotless Braids | Wig Restoration | Locs"
           socialProof={{
             rating: '4.8 / 5 on Google',
             count: '50+ Reviews',
@@ -238,7 +238,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           images={[IMAGES.bridalPrimary, IMAGES.braidsPrimary, IMAGES.locsPrimary]}
         />
       ) : (
-      // LEGACY FULL-BLEED EDITORIAL HERO — KEPT INTACT FOR ONE-FLAG REVERT
+      // LEGACY FULL-BLEED EDITORIAL HERO - KEPT INTACT FOR ONE-FLAG REVERT
       <section id="hero-section" className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center overflow-hidden bg-[#180A1C] text-white">
         {/* Background Layer: Single Full-Bleed Editorial Portrait */}
         <div className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
@@ -251,7 +251,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             alt="Editorial bridal hair styled by Compremier's Touch"
           />
 
-          {/* Plum legibility gradient: heavy left → clean right on desktop; full dim backdrop on mobile */}
+          {/* Plum legibility gradient: heavy left -> clean right on desktop; full dim backdrop on mobile */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#180A1C] via-[#180A1C]/72 to-[#180A1C]/45 md:via-[#180A1C]/80 lg:via-[#180A1C]/82 lg:to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#180A1C] via-transparent to-[#180A1C]/55 pointer-events-none" />
           <div className="absolute inset-0 hidden lg:block bg-gradient-to-b from-[#180A1C]/55 via-transparent to-[#180A1C]/70 pointer-events-none" />
@@ -269,7 +269,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0 }}
                 className="text-[11px] uppercase tracking-[0.22em] text-[#E5B54F] font-bold block"
               >
-                COMPREMIER'S TOUCH · UYO, AKWA IBOM
+                COMPREMIER'S TOUCH | UYO, AKWA IBOM
               </motion.span>
 
               {/* Headline */}
@@ -308,7 +308,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.34 }}
                 className="text-sm sm:text-base text-[#E5B54F] font-bold tracking-wide"
               >
-                Bridal Hair · Knotless Braids · Wig Restoration · Locs
+                Bridal Hair | Knotless Braids | Wig Restoration | Locs
               </motion.p>
 
               {/* CTA Buttons */}
@@ -349,9 +349,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1 text-[#E5B54F] font-medium">
                     <span className="text-white font-semibold">4.8 / 5 on Google</span>
-                    <span className="text-white/70 font-normal">· 50+ Reviews</span>
+                    <span className="text-white/70 font-normal">| 50+ Reviews</span>
                   </div>
-                  <p className="text-[11px] text-white/70">Verified reviews from Uyo &amp; Lagos</p>
+                  <p className="text-[11px] text-white/70">Trusted by clients in Uyo and beyond</p>
                 </div>
               </motion.div>
             </div>
@@ -411,7 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Bridal Hair, Braids, Wigs &amp; Locs.
               </h2>
               <p className="text-sm sm:text-base text-[#716A72] leading-relaxed pt-1">
-                From precision bridal updos to knotless braids, wig restoration and loc cultivation — with the full price list and booking details on the services page.
+                From bridal styling to neat braids, wig revamps, and locs. See the full price list and book the one that fits what you need.
               </p>
               <div className="pt-3 sm:pt-4">
                 <button
@@ -419,7 +419,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => onNavigate('services')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3D1E43] hover:text-[#211B22] group cursor-pointer bg-white hover:bg-[#FAF7F3] px-5 py-3 rounded-full border border-[#E6E0E6] shadow-2xs hover:shadow-xs transition-all duration-300 min-h-[44px]"
                 >
-                  <span>Official Price Menu (23 Services)</span>
+                  <span>View Services &amp; Prices</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform duration-300" />
                 </button>
               </div>
@@ -449,12 +449,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               </span>
 
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
-                It's Your Look.<br />
-                Make It Yours.
+                More Than Just a Salon Visit.
               </h2>
 
               <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-lg">
-                Every style starts with understanding what you want, what you're wearing it for, and how you want to feel when it's finished.
+                Compremier's Touch is a beauty studio in Uyo built around one simple idea: your hair should look beautiful, feel comfortable, and reflect you. Every appointment is personal, from the first hello to the final look in the mirror.
               </p>
 
               <div className="pt-2">
@@ -463,7 +462,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => onNavigate('about')}
                   className="bg-white text-[#3D1E43] hover:bg-[#FAF7F3] text-xs font-semibold uppercase tracking-wider px-7 py-3.5 rounded-full transition-all cursor-pointer shadow-sm inline-flex items-center gap-2"
                 >
-                  <span>Our Approach</span>
+                  <span>Learn More About Us</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -497,7 +496,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 THE WORK
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#211B22] font-normal leading-tight">
-                Hair Worth Looking At Twice.
+                Styles Made to Be Noticed.
               </h2>
             </Reveal>
 
@@ -533,7 +532,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   4.8 / 5 Rating
                 </span>
                 <span className="text-xs text-[#716A72]">
-                  · 50+ Google Reviews
+                  | 50+ Google Reviews
                 </span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#211B22] font-normal">
@@ -588,7 +587,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="pt-4 border-t border-[#E6E0E6] flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="font-semibold text-sm text-[#211B22] truncate">
-                      — {review.reviewerName}
+                      - {review.reviewerName}
                     </p>
                     <p className="text-xs text-[#716A72] truncate">{review.location}</p>
                   </div>
@@ -638,11 +637,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* Right Booking Call-To-Action */}
             <div className="md:col-span-6 lg:col-span-6 space-y-6 text-left">
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#211B22] font-normal leading-tight">
-                Ready For Your Best Hair?
+                Ready for Your Next Look?
               </h2>
 
               <p className="text-base sm:text-lg text-[#716A72] leading-relaxed max-w-lg">
-                Tell us what you're looking for and take the first step toward your next appointment.
+                Book an appointment, ask a question, or send your style idea on WhatsApp.
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
@@ -673,7 +672,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {BUSINESS_INFO.phone}
                   </a>
                 </div>
-                <span className="hidden sm:inline text-[#E6E0E6]">·</span>
+                <span className="hidden sm:inline text-[#E6E0E6]">|</span>
                 <div className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#3D1E43]" />
                   <span>{BUSINESS_INFO.address}</span>
