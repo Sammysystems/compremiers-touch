@@ -160,69 +160,68 @@ export const Hero10: React.FC<Hero10Props> = ({
             )}
           </motion.div>
 
-                    {/* Right: portrait image stack, mobile-safe crops */}
+                    {/* Right: stacked fan of three (same layout on mobile + desktop) */}
           <motion.div
-            initial={reduce ? undefined : { opacity: 0, y: 20 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
-            className="relative w-full max-w-[560px] mx-auto"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            className="relative w-full h-[460px] sm:h-[560px] lg:h-[640px]"
           >
-            <div className="grid grid-cols-12 gap-3 sm:gap-4 items-end">
-              {resolved[0]?.hasImage && (
-                <motion.div
-                  initial={reduce ? undefined : { opacity: 0, y: 24 }}
-                  animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: LUX, delay: 0.18 }}
-                  className="col-span-7 overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
-                >
-                  <img
-                    src={resolved[0].src}
-                    alt={resolved[0].alt}
-                    className="w-full aspect-[4/5] object-cover object-[center_20%]"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </motion.div>
-              )}
-              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-                {resolved[1]?.hasImage && (
-                  <motion.div
-                    initial={reduce ? undefined : { opacity: 0, y: 18 }}
-                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: LUX, delay: 0.28 }}
-                    className="overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-xl bg-[#3D1E43]/30"
-                  >
-                    <img
-                      src={resolved[1].src}
-                      alt={resolved[1].alt}
-                      className="w-full aspect-[4/5] object-cover object-[center_18%]"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </motion.div>
-                )}
-                {resolved[2]?.hasImage && (
-                  <motion.div
-                    initial={reduce ? undefined : { opacity: 0, y: 18 }}
-                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, ease: LUX, delay: 0.38 }}
-                    className="overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-xl bg-[#3D1E43]/30"
-                  >
-                    <img
-                      src={resolved[2].src}
-                      alt={resolved[2].alt}
-                      className="w-full aspect-[4/5] object-cover object-[center_20%]"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </motion.div>
-                )}
-              </div>
-            </div>
+            {resolved[0]?.hasImage && (
+              <motion.div
+                initial={{ opacity: 0, x: -14, y: 18, rotate: -10 }}
+                animate={{ opacity: 1, x: 0, y: 0, rotate: -4 }}
+                transition={{ duration: 0.7, ease: LUX, delay: 0.15 }}
+                whileHover={{ rotate: -5.5, y: -8, scale: 1.01 }}
+                className="absolute left-0 top-[8%] w-[54%] h-[60%] sm:h-[58%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
+              >
+                <img
+                  src={resolved[0].src}
+                  alt={resolved[0].alt}
+                  className="w-full h-full object-cover object-[center_20%]"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </motion.div>
+            )}
+            {resolved[1]?.hasImage && (
+              <motion.div
+                initial={{ opacity: 0, x: 14, y: 18, rotate: 10 }}
+                animate={{ opacity: 1, x: 0, y: 0, rotate: 4 }}
+                transition={{ duration: 0.7, ease: LUX, delay: 0.25 }}
+                whileHover={{ rotate: 5.5, y: -8, scale: 1.01 }}
+                className="absolute right-0 top-[4%] w-[52%] h-[56%] sm:h-[54%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
+              >
+                <img
+                  src={resolved[1].src}
+                  alt={resolved[1].alt}
+                  className="w-full h-full object-cover object-[center_18%]"
+                  loading="eager"
+                  decoding="async"
+                />
+              </motion.div>
+            )}
+            {resolved[2]?.hasImage && (
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, ease: LUX, delay: 0.35 }}
+                whileHover={{ y: -6, scale: 1.01 }}
+                className="absolute left-[16%] bottom-0 w-[60%] h-[46%] sm:h-[44%] overflow-hidden rounded-2xl border border-[#E5B54F]/35 shadow-2xl bg-[#3D1E43]/30"
+              >
+                <img
+                  src={resolved[2].src}
+                  alt={resolved[2].alt}
+                  className="w-full h-full object-cover object-[center_18%]"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </motion.div>
+            )}
 
-            <div className="mt-4 inline-flex max-w-full bg-white/95 text-[#3D1E43] px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-xl items-center gap-1.5">
-              <span>Bridal • Braids • Wigs • Locs</span>
+            <div className="absolute bottom-[3%] left-[22%] bg-white/95 text-[#3D1E43] px-5 py-2.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-xl z-30">
+              <span>Bridal ? Braids ? Wigs ? Locs</span>
             </div>
           </motion.div>
         </div>
