@@ -105,23 +105,26 @@ h1, h2, h3, h4, .font-serif {
   }
 }
 
-.animate-marquee-ltr {
-  display: flex;
-  width: max-content;
-  animation: marquee-ltr 38s linear infinite;
-  will-change: transform;
-}
-
-.animate-marquee-rtl {
-  display: flex;
-  width: max-content;
-  animation: marquee-rtl 38s linear infinite;
-  will-change: transform;
-}
-
-.pause-marquee-hover:hover {
-  animation-play-state: paused;
-}
+  .animate-marquee-ltr {
+    display: flex;
+    width: max-content;
+    animation: marquee-ltr 52s linear infinite;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .animate-marquee-rtl {
+    display: flex;
+    width: max-content;
+    animation: marquee-rtl 52s linear infinite;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .pause-marquee-hover:hover,
+  .pause-marquee-hover:focus-within {
+    animation-play-state: paused !important;
+  }
 
 /* Hide scrollbars on horizontal scrolling strips (carousel thumbnails, filter rows) */
 @utility no-scrollbar {
@@ -143,8 +146,9 @@ h1, h2, h3, h4, .font-serif {
   .animate-hero-scale,
   .animate-marquee-ltr,
   .animate-marquee-rtl {
-    animation: none;
-  }
+      animation: none !important;
+      transform: none !important;
+    }
   *,
   *::before,
   *::after {

@@ -418,55 +418,61 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Seamless Infinite Looping Marquee Ribbon */}
-        <div className="relative w-full overflow-hidden">
-          {/* Subtle Left Fog Mask */}
+        <Reveal y={18} className="relative w-full overflow-hidden group/marquee" >
+        <div aria-label="Client reviews carousel">
           <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#FAF7F3] via-[#FAF7F3]/80 to-transparent z-10 pointer-events-none" />
-          
-          {/* Subtle Right Fog Mask */}
           <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#FAF7F3] via-[#FAF7F3]/80 to-transparent z-10 pointer-events-none" />
 
-          {/* Scrolling Ribbon with Hover-to-Pause */}
           <div
             id="reviews-marquee-track"
-            className="flex items-stretch gap-6 py-4 px-4 will-change-transform animate-marquee-ltr pause-marquee-hover"
+            className="flex w-max will-change-transform animate-marquee-rtl pause-marquee-hover group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
           >
-            {[...REVIEWS, ...REVIEWS].map((review, index) => (
+            {[0, 1].map((copy) => (
               <div
-                key={`${review.id}-${index}`}
-                className="w-[310px] sm:w-[370px] shrink-0 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E0E6] shadow-xs text-left flex flex-col justify-between hover:border-[#3D1E43]/60 hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(61,30,67,0.14)] transition-all duration-300 group/card cursor-default select-none"
+                key={copy}
+                aria-hidden={copy === 1}
+                className="flex shrink-0 items-stretch gap-6 py-4 pr-6"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex text-amber-400 group-hover/card:scale-105 transition-transform duration-300 origin-left">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      ))}
+                {REVIEWS.map((review) => (
+                  <div
+                    key={`${copy}-${review.id}`}
+                    className="w-[310px] sm:w-[370px] shrink-0 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E0E6] shadow-xs text-left flex flex-col justify-between hover:border-[#3D1E43]/50 hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(61,30,67,0.14)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group/card cursor-default select-none"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex text-amber-400 group-hover/card:scale-105 transition-transform duration-300 origin-left">
+                          {[...Array(5)].map((_, i) => (
+                            <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                          ))}
+                        </div>
+                        <span className="text-[11px] font-bold text-[#716A72] bg-[#FAF7F3] px-2.5 py-0.5 rounded-full border border-[#E6E0E6] group-hover/card:border-[#3D1E43]/30 transition-colors">
+                          Google Review
+                        </span>
+                      </div>
+
+                      <p className="font-serif text-base text-[#211B22] italic leading-relaxed mb-6 group-hover/card:text-[#3D1E43] transition-colors">
+                        "{review.quote}"
+                      </p>
                     </div>
-                    <span className="text-[11px] font-bold text-[#716A72] bg-[#FAF7F3] px-2.5 py-0.5 rounded-full border border-[#E6E0E6] group-hover/card:border-[#3D1E43]/30 transition-colors">
-                      Google Review
-                    </span>
-                  </div>
 
-                  <p className="font-serif text-base text-[#211B22] italic leading-relaxed mb-6 group-hover/card:text-[#3D1E43] transition-colors">
-                    "{review.quote}"
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#E6E0E6] flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="font-semibold text-sm text-[#211B22] truncate">
-                      - {review.reviewerName}
-                    </p>
-                    <p className="text-xs text-[#716A72] truncate">{review.location}</p>
+                    <div className="pt-4 border-t border-[#E6E0E6] flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-semibold text-sm text-[#211B22] truncate">
+                          - {review.reviewerName}
+                        </p>
+                        <p className="text-xs text-[#716A72] truncate">{review.location}</p>
+                      </div>
+                      <span className="text-[11px] text-[#3D1E43] font-medium bg-[#FAF7F3] px-2.5 py-1 rounded-full shrink-0 group-hover/card:bg-[#3D1E43] group-hover/card:text-white transition-colors duration-300">
+                        {review.serviceMentioned}
+                      </span>
+                    </div>
                   </div>
-                  <span className="text-[11px] text-[#3D1E43] font-medium bg-[#FAF7F3] px-2.5 py-1 rounded-full shrink-0 group-hover/card:bg-[#3D1E43] group-hover/card:text-white transition-colors duration-300">
-                    {review.serviceMentioned}
-                  </span>
-                </div>
+                ))}
               </div>
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ============================================================ */}
