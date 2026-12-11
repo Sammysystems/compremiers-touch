@@ -4,7 +4,6 @@ import { PageId } from '../types';
 import { SERVICES_LIST, BUSINESS_INFO, IMAGES } from '../data/brandData';
 import { ServicePriceMenu } from '../components/ServicePriceMenu';
 import { Clock } from 'lucide-react';
-import { ReplaceableImage } from '../components/ReplaceableImage';
 import { BrandCheckIcon, WhatsAppIcon } from '../components/Icons';
 import { Reveal } from '../components/motion/Reveal';
 
@@ -83,12 +82,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
               >
                 <div className="relative">
                   <div className="overflow-hidden rounded-2xl aspect-4/3 sm:aspect-16/11 shadow-sm border border-[#E6E0E6] group">
-                    <ReplaceableImage
-                      imageKey={`service_discipline_${service.id}`}
-                      defaultSrc={service.imageUrl}
-                      badgeLabel={service.name}
+                    <img
+                      src={service.imageUrl}
                       alt={service.name}
-                      containerClassName="w-full h-full"
                       className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
                       loading="lazy"
                     />

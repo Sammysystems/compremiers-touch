@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Carousel, useCarousel } from '@ark-ui/react/carousel';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { ReplaceableImage } from '../ReplaceableImage';
 import { Button } from './button';
 import { useMediaQuery } from '../../lib/use-media-query';
 
@@ -54,14 +53,11 @@ export const CraftCarousel: React.FC<CraftCarouselProps> = ({ slides, onBook }) 
       <Carousel.ItemGroup>
         {slides.map((slide, index) => (
           <Carousel.Item key={slide.id} index={index}>
-            <div className="overflow-hidden rounded-t-[100px] rounded-b-xl aspect-4/5 max-h-[320px] sm:max-h-[360px] mx-auto shadow-xs border border-[#E6E0E6] group bg-white">
-              <ReplaceableImage
-                imageKey={slide.imageKey}
-                defaultSrc={slide.image}
-                badgeLabel={slide.title}
+            <div className="overflow-hidden rounded-t-[100px] rounded-b-xl aspect-[3/4] max-h-[360px] sm:max-h-[400px] lg:max-h-[420px] mx-auto shadow-xs border border-[#E6E0E6] group bg-white">
+              <img
+                src={slide.image}
                 alt={slide.title}
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-700"
+                className="w-full h-full object-cover object-top group-hover:scale-106 transition-transform duration-700"
                 loading="lazy"
               />
             </div>

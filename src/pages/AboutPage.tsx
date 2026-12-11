@@ -2,7 +2,6 @@ import React from 'react';
 import { PageId } from '../types';
 import { BUSINESS_INFO, IMAGES, localShot } from '../data/brandData';
 import { BrandCheckIcon } from '../components/Icons';
-import { ReplaceableImage } from '../components/ReplaceableImage';
 import { Reveal } from '../components/motion/Reveal';
 
 interface AboutPageProps {
@@ -43,12 +42,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
             <div className="md:col-span-6 lg:col-span-6">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="overflow-hidden rounded-2xl aspect-4/5 shadow-[0_20px_50px_-10px_rgba(61,30,67,0.12)] border border-[#E3D3E0] bg-white">
-                  <ReplaceableImage
-                    imageKey="about_founder_portrait"
-                    defaultSrc={localShot('ceo.jpg') ?? IMAGES.founderPortrait}
-                    badgeLabel="Founder Portrait"
+                  <img
+                    src={localShot('ceo.jpg') ?? IMAGES.founderPortrait}
                     alt="Comfort Obot, Founder & CEO of Compremier's Touch"
-                    containerClassName="w-full h-full"
                     className="w-full h-full object-cover"
                     loading="eager"
                   />

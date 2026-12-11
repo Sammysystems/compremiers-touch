@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { PageId } from '../types';
 import { BUSINESS_INFO, IMAGES, localShot, REVIEWS, PROCESS_STEPS } from '../data/brandData';
 import { FAQAccordion } from '../components/FAQAccordion';
-import { ReplaceableImage } from '../components/ReplaceableImage';
 import { Hero10 } from '../components/ui/hero-10';
 import { WorkCarousel, type WorkSlide } from '../components/ui/work-carousel';
 import { CraftCarousel, type CraftSlide } from '../components/ui/craft-carousel';
@@ -54,8 +53,6 @@ function pickLocalWork(n: number): string | undefined {
 }
 
 // Revert to the previous full-bleed editorial hero by flipping this flag.
-const USE_NEW_HERO = true;
-
 // Framer Motion Stagger Variants
 const staggerContainerVariants = {
   hidden: { opacity: 0 },
@@ -222,143 +219,17 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="w-full">
-      {USE_NEW_HERO ? (
-        <Hero10
-          title="Your Hair."
-          highlight="Your Signature."
-          description="At Compremier's Touch, we give you a look that's yours alone, a signature no one else can copy, and the confidence to let it speak first."
-          servicesLine="Bridal Hair | Knotless Braids | Wig Restoration | Locs"
-          socialProof={{
-            rating: '4.8 / 5 on Google',
-            count: '50+ Reviews',
-            note: 'Verified reviews from Uyo & Lagos',
-          }}
-          primaryCta={{ label: 'Book Your Signature', onClick: () => onOpenBooking() }}
-          secondaryCta={{ label: 'View Services & Rates', onClick: () => onNavigate('services') }}
-          images={[IMAGES.bridalPrimary, IMAGES.braidsPrimary, IMAGES.locsPrimary]}
-        />
-      ) : (
-      // LEGACY FULL-BLEED EDITORIAL HERO - KEPT INTACT FOR ONE-FLAG REVERT
-      <section id="hero-section" className="relative w-full min-h-[92vh] lg:min-h-screen flex items-center overflow-hidden bg-[#180A1C] text-white">
-        {/* Background Layer: Single Full-Bleed Editorial Portrait */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden">
-          <ReplaceableImage
-            imageKey="home_hero_image"
-            defaultSrc={localShot('hero-1.jpg') ?? "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=95"}
-            badgeLabel="Hero Portrait"
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover object-[58%_center] lg:object-[62%_center] animate-hero-scale"
-            alt="Editorial bridal hair styled by Compremier's Touch"
-          />
-
-          {/* Plum legibility gradient: heavy left -> clean right on desktop; full dim backdrop on mobile */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#180A1C] via-[#180A1C]/72 to-[#180A1C]/45 md:via-[#180A1C]/80 lg:via-[#180A1C]/82 lg:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#180A1C] via-transparent to-[#180A1C]/55 pointer-events-none" />
-          <div className="absolute inset-0 hidden lg:block bg-gradient-to-b from-[#180A1C]/55 via-transparent to-[#180A1C]/70 pointer-events-none" />
-        </div>
-
-        {/* Foreground: Headline, Subheadline, Buttons & Social Proof */}
-        <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 w-full py-24 sm:py-28 lg:py-32">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-12 items-center">
-            {/* Left Content Column */}
-            <div className="hero-content md:col-span-11 lg:col-span-7 space-y-6 text-left">
-              {/* Eyebrow */}
-              <motion.span
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0 }}
-                className="text-[11px] uppercase tracking-[0.22em] text-[#E5B54F] font-bold block"
-              >
-                COMPREMIER'S TOUCH | UYO, AKWA IBOM
-              </motion.span>
-
-              {/* Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-                className="font-serif text-4xl sm:text-5xl md:text-[54px] lg:text-[64px] leading-[1.05] text-white font-bold tracking-tight"
-              >
-                Your Hair.<br />
-                Your Signature.
-              </motion.h1>
-
-              {/* Editorial Divider Line */}
-              <motion.div
-                initial={{ opacity: 0, scaleX: 0 }}
-                animate={{ opacity: 1, scaleX: 1 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                className="w-12 h-[2px] bg-[#E5B54F] my-4 origin-left"
-              />
-
-              {/* Subheadline */}
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-                className="text-base sm:text-lg md:text-[18px] text-white font-medium leading-relaxed max-w-xl"
-              >
-                At Compremier's Touch, we give you a look that's yours alone, a signature no one else can copy, and the confidence to let it speak first.
-              </motion.p>
-
-              {/* Services Line */}
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.34 }}
-                className="text-sm sm:text-base text-[#E5B54F] font-bold tracking-wide"
-              >
-                Bridal Hair | Knotless Braids | Wig Restoration | Locs
-              </motion.p>
-
-              {/* CTA Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
-              >
-                <button
-                  id="hero-book-appointment-btn"
-                  onClick={() => onOpenBooking()}
-                  className="bg-[#E5B54F] hover:bg-[#d6a540] text-[#180A1C] text-xs sm:text-sm font-semibold tracking-wider uppercase px-8 py-4 rounded-full transition-all duration-200 cursor-pointer shadow-lg hover:shadow-xl text-center flex items-center justify-center gap-2"
-                >
-                  <span>Book Your Appointment</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  id="hero-explore-work-btn"
-                  onClick={() => onNavigate('services')}
-                  className="bg-white/10 hover:bg-white/20 text-white border border-white/30 text-xs sm:text-sm font-semibold tracking-wider uppercase px-7 py-4 rounded-full transition-all duration-200 cursor-pointer text-center backdrop-blur-md"
-                >
-                  View Services &amp; Rates
-                </button>
-              </motion.div>
-
-              {/* Social Proof Strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.5 }}
-                className="pt-6 border-t border-white/15 flex items-center gap-3.5 text-xs text-white/80"
-              >
-                <div className="flex items-center gap-1 text-[#E5B54F] font-medium">
-                  <span>★★★★★</span>
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-[#E5B54F] font-medium">
-                    <span className="text-white font-semibold">4.8 / 5 on Google</span>
-                    <span className="text-white/70 font-normal">| 50+ Reviews</span>
-                  </div>
-                  <p className="text-[11px] text-white/70">Trusted by clients in Uyo and beyond</p>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-      )}
+      <Hero10
+        badge="Compremier's Touch - Uyo, Akwa Ibom"
+        onPrimary={() => handleBook('Bridal Hair Styling')}
+        onSecondary={() => onNavigate('services')}
+        images={[IMAGES.bridalPrimary, IMAGES.braidsPrimary, IMAGES.locsPrimary]}
+        avatarSources={[IMAGES.avatar1, IMAGES.avatar2, IMAGES.avatar3]}
+        overlayCopy={{
+          leftCard: { kicker: 'Signature Finish', title: 'Soft, clean, photo-ready styling.' },
+          rightNote: { value: '5.0?', label: 'Loved by clients across Uyo' },
+        }}
+      />
 
       {/* ============================================================ */}
       {/* 2. VALUE / TRUST STRIP (4 CLEAN COLUMNS WITH LINE ICONS)     */}
@@ -470,12 +341,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Right Still-Life Studio Atmosphere */}
             <div className="md:col-span-6 lg:col-span-6 relative min-h-[320px] md:min-h-full">
-              <ReplaceableImage
-                imageKey="home_brand_story"
-                defaultSrc={localShot('work-6.jpg') ?? IMAGES.lifestyleStillLife}
-                badgeLabel="Brand Story Photo"
+              <img
+                src={localShot('work-6.jpg') ?? IMAGES.lifestyleStillLife}
                 alt="Studio atmosphere still life"
-                containerClassName="w-full h-full"
                 className="w-full h-full object-cover min-h-[320px] md:min-h-[440px]"
                 loading="lazy"
               />
@@ -622,12 +490,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             {/* Left Arched Studio Image */}
             <div className="md:col-span-6 lg:col-span-6">
               <div className="overflow-hidden rounded-[36px] aspect-4/3 shadow-sm border border-[#E6E0E6] group">
-                <ReplaceableImage
-                  imageKey="home_studio_interior"
-                  defaultSrc={localShot('flyer.jpg') ?? IMAGES.salonInteriorArch}
-                  badgeLabel="Studio Interior Photo"
+                <img
+                  src={localShot('flyer.jpg') ?? IMAGES.salonInteriorArch}
                   alt="Compremier's Touch Studio Interior"
-                  containerClassName="w-full h-full"
                   className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700"
                   loading="lazy"
                 />

@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Carousel, useCarousel } from '@ark-ui/react/carousel';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { ReplaceableImage } from '../ReplaceableImage';
 
 export interface WorkSlide {
   id: string;
@@ -24,20 +23,17 @@ export const WorkCarousel: React.FC<WorkCarouselProps> = ({ slides }) => {
 
   return (
     <Carousel.RootProvider value={carousel}>
-      <Carousel.ItemGroup className="overflow-hidden rounded-[24px] border border-[#E6E0E6] shadow-xs mb-6">
+      <Carousel.ItemGroup className="overflow-hidden rounded-[24px] border border-[#E6E0E6] shadow-xs mb-6 bg-[#F6F0F2]">
         {slides.map((slide, index) => (
           <Carousel.Item key={slide.id} index={index}>
-            <div className="relative w-full h-[300px] sm:h-[440px] lg:h-[520px] overflow-hidden group">
-              <ReplaceableImage
-                imageKey={slide.imageKey}
-                defaultSrc={slide.image}
-                badgeLabel={slide.tag}
+            <div className="relative w-full max-w-[520px] mx-auto aspect-[4/5] sm:aspect-[3/4] overflow-hidden group">
+              <img
+                src={slide.image}
                 alt={slide.alt ?? slide.title}
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 loading="eager"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#241228]/60 via-transparent to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#241228]/35 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
             </div>
           </Carousel.Item>
         ))}

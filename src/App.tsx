@@ -9,7 +9,6 @@ import { ServicesPage } from './pages/ServicesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
-import { CustomImageProvider } from './context/CustomImageContext';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ScrollProgress } from './components/motion/ScrollProgress';
 import { FilmGrain } from './components/motion/FilmGrain';
@@ -51,7 +50,6 @@ export default function App() {
   };
 
   return (
-    <CustomImageProvider>
       <MotionConfig reducedMotion="user">
       <div className="min-h-screen flex flex-col bg-white text-[#211B22] selection:bg-[#3D1E43] selection:text-white relative">
         {/* Global Navigation */}
@@ -130,6 +128,5 @@ export default function App() {
         </AnimatePresence>
       </div>
       </MotionConfig>
-    </CustomImageProvider>
   );
 }
