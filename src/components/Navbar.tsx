@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             {/* Brand Logo Medallion */}
             <div className="w-10 h-10 rounded-full overflow-hidden border border-[#3E2145] shadow-xs transition-all duration-300 group-hover:scale-108 group-hover:border-[#E5B54F] shrink-0">
-              <img src="/logo.jpg" alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
+              <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
             </div>
 
             <div>
@@ -204,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="flex items-center justify-between pb-6 border-b border-[#E3D8CE]">
                   <div className="flex items-center gap-2.5">
                     <div className="w-8 h-8 rounded-full overflow-hidden border border-[#3E2145] shrink-0">
-                      <img src="/logo.jpg" alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
+                      <img src={`${import.meta.env.BASE_URL}logo.jpg`} alt="Compremier's Touch logo" className="w-full h-full object-cover" loading="eager" />
                     </div>
                     <div>
                       <span className="font-serif text-base font-bold text-[#211B22] block leading-tight">
