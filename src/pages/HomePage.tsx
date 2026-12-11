@@ -425,18 +425,19 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div
             id="reviews-marquee-track"
-            className="flex w-max will-change-transform animate-marquee-rtl pause-marquee-hover group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused]"
+            className="reviews-marquee-track inline-flex min-w-max w-max items-stretch will-change-transform animate-marquee-rtl pause-marquee-hover"
           >
             {[0, 1].map((copy) => (
               <div
                 key={copy}
                 aria-hidden={copy === 1}
-                className="flex shrink-0 items-stretch gap-6 py-4 pr-6"
+                data-marquee-copy={copy}
+                className="reviews-marquee-copy flex shrink-0 items-stretch gap-4 sm:gap-6 py-4 pr-4 sm:pr-6"
               >
                 {REVIEWS.map((review) => (
                   <div
                     key={`${copy}-${review.id}`}
-                    className="w-[310px] sm:w-[370px] shrink-0 bg-white rounded-2xl p-6 sm:p-7 border border-[#E6E0E6] shadow-xs text-left flex flex-col justify-between hover:border-[#3D1E43]/50 hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(61,30,67,0.14)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group/card cursor-default select-none"
+                    className="w-[280px] min-[420px]:w-[320px] sm:w-[370px] shrink-0 bg-white rounded-2xl p-5 sm:p-7 border border-[#E6E0E6] shadow-xs text-left flex flex-col justify-between hover:border-[#3D1E43]/50 hover:-translate-y-1.5 sm:hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(61,30,67,0.14)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group/card cursor-default select-none"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-4">

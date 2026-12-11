@@ -34,7 +34,13 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
 
       <div className="max-w-[1080px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
           <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-[#3D1E43] font-semibold mb-4">
             <span className="h-1.5 w-1.5 rotate-45 bg-[#E5B54F]" />
             <span>Client Inquiries & Guidance</span>
@@ -71,7 +77,7 @@ export const FAQAccordion: React.FC<FAQAccordionProps> = ({ onOpenBooking }) => 
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Editorial Accordion List */}
         <div className="divide-y divide-[#E6E0E6] border-t border-b border-[#E6E0E6]">

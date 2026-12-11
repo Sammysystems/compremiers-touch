@@ -41,14 +41,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenBooking 
             {/* Right Portrait */}
             <div className="md:col-span-6 lg:col-span-6">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div className="overflow-hidden rounded-2xl aspect-4/5 shadow-[0_20px_50px_-10px_rgba(61,30,67,0.12)] border border-[#E3D3E0] bg-white">
+                <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, ease: [0.16,1,0.3,1] }} className="overflow-hidden rounded-2xl aspect-4/5 shadow-[0_20px_50px_-10px_rgba(61,30,67,0.12)] border border-[#E3D3E0] bg-white">
                   <img
                     src={localShot('ceo.jpg') ?? IMAGES.founderPortrait}
                     alt="Comfort Obot, Founder & CEO of Compremier's Touch"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
                     loading="eager"
                   />
-                </div>
+                </motion.div>
                 <div className="mt-4 flex items-center justify-between px-1">
                   <div>
                     <p className="font-serif text-lg font-bold text-[#211B22] leading-tight">Comfort Obot</p>

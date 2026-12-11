@@ -52,12 +52,12 @@ export const CraftCarousel: React.FC<CraftCarouselProps> = ({ slides, onBook }) 
 
       <Carousel.ItemGroup>
         {slides.map((slide, index) => (
-          <Carousel.Item key={slide.id} index={index}>
+          <Carousel.Item key={slide.id} index={index} className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
             <div className="overflow-hidden rounded-t-[100px] rounded-b-xl aspect-[3/4] max-h-[360px] sm:max-h-[400px] lg:max-h-[420px] mx-auto shadow-xs border border-[#E6E0E6] group bg-white">
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="w-full h-full object-cover object-top group-hover:scale-106 transition-transform duration-700"
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                 loading="lazy"
               />
             </div>

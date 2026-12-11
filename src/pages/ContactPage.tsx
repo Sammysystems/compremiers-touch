@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { PageId } from '../types';
 import { BUSINESS_INFO } from '../data/brandData';
 import { MapPin, Phone, Clock, ArrowRight, Calendar } from 'lucide-react';

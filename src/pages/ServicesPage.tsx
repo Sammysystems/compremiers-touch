@@ -81,11 +81,11 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate, onOpenBo
                 }`}
               >
                 <div className="relative">
-                  <div className="overflow-hidden rounded-2xl aspect-4/3 sm:aspect-16/11 shadow-sm border border-[#E6E0E6] group">
+                  <div className="overflow-hidden rounded-2xl aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] shadow-sm border border-[#E6E0E6] group bg-[#F6F0F2]">
                     <img
                       src={service.imageUrl}
                       alt={service.name}
-                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                       loading="lazy"
                     />
                   </div>

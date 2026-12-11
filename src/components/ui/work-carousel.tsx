@@ -25,12 +25,12 @@ export const WorkCarousel: React.FC<WorkCarouselProps> = ({ slides }) => {
     <Carousel.RootProvider value={carousel}>
       <Carousel.ItemGroup className="overflow-hidden rounded-[24px] border border-[#E6E0E6] shadow-xs mb-6 bg-[#F6F0F2]">
         {slides.map((slide, index) => (
-          <Carousel.Item key={slide.id} index={index}>
+          <Carousel.Item key={slide.id} index={index} className="transition-opacity duration-500 data-[state=open]:opacity-100 data-[state=closed]:opacity-70">
             <div className="relative w-full max-w-[520px] mx-auto aspect-[4/5] sm:aspect-[3/4] overflow-hidden group">
               <img
                 src={slide.image}
                 alt={slide.alt ?? slide.title}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#241228]/35 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />

@@ -44,9 +44,12 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header
+      <motion.header
         id="main-navigation-bar"
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'bg-[#FAF7F3]/96 backdrop-blur-md shadow-[0_4px_30px_-6px_rgba(36,18,40,0.08)] border-b border-[#E3D8CE] py-3 sm:py-3.5'
             : 'bg-[#F4EFEA]/90 backdrop-blur-sm border-b border-[#E6DED5]/60 py-4 lg:py-5'
@@ -176,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Tablet & Mobile Drawer Navigation with Motion Fade & Slide */}
       <AnimatePresence>
