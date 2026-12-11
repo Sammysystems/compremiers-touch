@@ -128,7 +128,11 @@ h1, h2, h3, h4, .font-serif {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
   }
-  .reviews-marquee-copy { flex: 0 0 auto; }
+  .reviews-marquee-shell { overflow: hidden; width: 100%; }
+  .reviews-marquee-copy { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1rem; padding: 0.75rem 1rem 0.75rem 0; }
+  .review-card { width: min(82vw, 320px); flex: 0 0 auto; background: #fff; border: 1px solid #E6E0E6; border-radius: 1rem; padding: 1.25rem; box-shadow: 0 8px 24px -18px rgba(36,18,40,0.18); text-align: left; display: flex; flex-direction: column; justify-content: space-between; }
+  @media (min-width: 480px) { .review-card { width: 320px; } .reviews-marquee-copy { gap: 1.5rem; padding-right: 1.5rem; } }
+  @media (min-width: 640px) { .review-card { width: 360px; padding: 1.75rem; } }
   @media (max-width: 640px) {
     .animate-marquee-ltr,
     .animate-marquee-rtl {

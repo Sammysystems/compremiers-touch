@@ -418,62 +418,52 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Seamless Infinite Looping Marquee Ribbon */}
-        <Reveal y={18} className="relative w-full overflow-hidden group/marquee" >
-        <div aria-label="Client reviews carousel">
-          <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#FAF7F3] via-[#FAF7F3]/80 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-[#FAF7F3] via-[#FAF7F3]/80 to-transparent z-10 pointer-events-none" />
+        <div className="relative w-full overflow-hidden" aria-label="Client reviews carousel">
+          <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-8 sm:w-24 bg-gradient-to-r from-[#FAF7F3] via-[#FAF7F3]/90 to-transparent" />
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-8 sm:w-24 bg-gradient-to-l from-[#FAF7F3] via-[#FAF7F3]/90 to-transparent" />
 
-          <div
-            id="reviews-marquee-track"
-            className="reviews-marquee-track animate-marquee-rtl pause-marquee-hover"
-          >
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                aria-hidden={copy === 1}
-                data-marquee-copy={copy}
-                className="reviews-marquee-copy flex shrink-0 items-stretch gap-4 sm:gap-6 py-4 pr-4 sm:pr-6"
-              >
-                {REVIEWS.map((review) => (
-                  <div
-                    key={`${copy}-${review.id}`}
-                    className="w-[280px] min-[420px]:w-[320px] sm:w-[370px] shrink-0 bg-white rounded-2xl p-5 sm:p-7 border border-[#E6E0E6] shadow-xs text-left flex flex-col justify-between hover:border-[#3D1E43]/50 hover:-translate-y-1.5 sm:hover:-translate-y-2 hover:shadow-[0_20px_40px_-12px_rgba(61,30,67,0.14)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group/card cursor-default select-none"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex text-amber-400 group-hover/card:scale-105 transition-transform duration-300 origin-left">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                          ))}
+          <div className="reviews-marquee-shell">
+            <div id="reviews-marquee-track" className="reviews-marquee-track animate-marquee-rtl pause-marquee-hover">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy === 1}
+                  data-marquee-copy={copy}
+                  className="reviews-marquee-copy"
+                >
+                  {REVIEWS.map((review) => (
+                    <article key={`${copy}-${review.id}`} className="review-card">
+                      <div>
+                        <div className="flex items-center justify-between mb-4 gap-3">
+                          <div className="flex text-amber-400" aria-label="5 star rating">
+                            {[...Array(5)].map((_, i) => (
+                              <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            ))}
+                          </div>
+                          <span className="text-[11px] font-bold text-[#716A72] bg-[#FAF7F3] px-2.5 py-0.5 rounded-full border border-[#E6E0E6] whitespace-nowrap">
+                            Google Review
+                          </span>
                         </div>
-                        <span className="text-[11px] font-bold text-[#716A72] bg-[#FAF7F3] px-2.5 py-0.5 rounded-full border border-[#E6E0E6] group-hover/card:border-[#3D1E43]/30 transition-colors">
-                          Google Review
+                        <p className="font-serif text-[15px] sm:text-base text-[#211B22] italic leading-relaxed mb-5 sm:mb-6">
+                          "{review.quote}"
+                        </p>
+                      </div>
+                      <div className="pt-4 border-t border-[#E6E0E6] flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-sm text-[#211B22] truncate">- {review.reviewerName}</p>
+                          <p className="text-xs text-[#716A72] truncate">{review.location}</p>
+                        </div>
+                        <span className="text-[11px] text-[#3D1E43] font-medium bg-[#FAF7F3] px-2.5 py-1 rounded-full shrink-0">
+                          {review.serviceMentioned}
                         </span>
                       </div>
-
-                      <p className="font-serif text-base text-[#211B22] italic leading-relaxed mb-6 group-hover/card:text-[#3D1E43] transition-colors">
-                        "{review.quote}"
-                      </p>
-                    </div>
-
-                    <div className="pt-4 border-t border-[#E6E0E6] flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="font-semibold text-sm text-[#211B22] truncate">
-                          - {review.reviewerName}
-                        </p>
-                        <p className="text-xs text-[#716A72] truncate">{review.location}</p>
-                      </div>
-                      <span className="text-[11px] text-[#3D1E43] font-medium bg-[#FAF7F3] px-2.5 py-1 rounded-full shrink-0 group-hover/card:bg-[#3D1E43] group-hover/card:text-white transition-colors duration-300">
-                        {review.serviceMentioned}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
+                    </article>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-        </Reveal>
       </section>
 
       {/* ============================================================ */}
