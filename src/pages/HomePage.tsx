@@ -425,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div
             id="reviews-marquee-track"
-            className="reviews-marquee-track inline-flex min-w-max w-max items-stretch will-change-transform animate-marquee-rtl pause-marquee-hover"
+            className="reviews-marquee-track animate-marquee-rtl pause-marquee-hover"
           >
             {[0, 1].map((copy) => (
               <div

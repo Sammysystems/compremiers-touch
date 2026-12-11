@@ -2,6 +2,7 @@ import React from 'react';
 import { PageId } from '../types';
 import { BUSINESS_INFO, IMAGES, localShot } from '../data/brandData';
 import { BrandCheckIcon } from '../components/Icons';
+import { motion } from 'motion/react';
 import { Reveal } from '../components/motion/Reveal';
 
 interface AboutPageProps {

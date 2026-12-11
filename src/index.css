@@ -106,7 +106,9 @@ h1, h2, h3, h4, .font-serif {
 }
 
   .animate-marquee-ltr {
-    display: inline-flex;
+    display: inline-flex !important;
+    flex-wrap: nowrap;
+    align-items: stretch;
     min-width: max-content;
     width: max-content;
     animation: marquee-ltr 52s linear infinite;
@@ -116,7 +118,9 @@ h1, h2, h3, h4, .font-serif {
   }
   
   .animate-marquee-rtl {
-    display: inline-flex;
+    display: inline-flex !important;
+    flex-wrap: nowrap;
+    align-items: stretch;
     min-width: max-content;
     width: max-content;
     animation: marquee-rtl 52s linear infinite;
@@ -124,6 +128,7 @@ h1, h2, h3, h4, .font-serif {
     transform: translate3d(0, 0, 0);
     backface-visibility: hidden;
   }
+  .reviews-marquee-copy { flex: 0 0 auto; }
   @media (max-width: 640px) {
     .animate-marquee-ltr,
     .animate-marquee-rtl {
