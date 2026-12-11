@@ -3,7 +3,7 @@ import { ServiceItem, ReviewItem, GalleryItem, FaqItem, PriceListItem } from '..
 export const BUSINESS_INFO = {
   name: "COMPREMIER'S TOUCH",
   legalName: "Compremier's Touch Beauty Studio",
-  descriptor: "Bridal Hair · Braids · Wig Revamp & Styling · Locs",
+  descriptor: "Bridal Hair ┬╖ Braids ┬╖ Wig Revamp & Styling ┬╖ Locs",
   businessType: "Hair artistry and beauty studio",
   tagline: "Look unique with your hair.",
   owner: "Comfort Obot",

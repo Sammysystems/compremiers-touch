@@ -160,45 +160,69 @@ export const Hero10: React.FC<Hero10Props> = ({
             )}
           </motion.div>
 
-          {/* Right: stacked fan of three — faces kept in frame via per-card object-position */}
+                    {/* Right: portrait image stack, mobile-safe crops */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="relative w-full max-w-[520px] mx-auto"
+            initial={reduce ? undefined : { opacity: 0, y: 20 }}
+            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.12 }}
+            className="relative w-full max-w-[560px] mx-auto"
           >
-            <div className="relative h-[400px] sm:h-[520px] lg:h-[640px]">
+            <div className="grid grid-cols-12 gap-3 sm:gap-4 items-end">
               {resolved[0]?.hasImage && (
-                <div className="absolute left-0 top-0 w-[62%] h-[68%] overflow-hidden rounded-2xl border border-[#E5B54F]/30 shadow-2xl">
+                <motion.div
+                  initial={reduce ? undefined : { opacity: 0, y: 24 }}
+                  animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease: LUX, delay: 0.18 }}
+                  className="col-span-7 overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
+                >
                   <img
                     src={resolved[0].src}
                     alt={resolved[0].alt}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full aspect-[4/5] object-cover object-[center_20%]"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                   />
-                </div>
+                </motion.div>
               )}
-              {resolved[1]?.hasImage && (
-                <div className="absolute right-0 top-[12%] w-[56%] h-[62%] overflow-hidden rounded-2xl border border-[#E5B54F]/30 shadow-2xl">
-                  <img
-                    src={resolved[1].src}
-                    alt={resolved[1].alt}
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              )}
-              {resolved[2]?.hasImage && (
-                <div className="absolute left-[16%] bottom-0 w-[58%] h-[44%] overflow-hidden rounded-2xl border-4 border-[#241228] shadow-2xl">
-                  <img
-                    src={resolved[2].src}
-                    alt={resolved[2].alt}
-                    className="w-full h-full object-cover object-[center_28%]"
-                  />
-                </div>
-              )}
-
-              <div className="absolute bottom-5 right-4 z-20 bg-white text-[#3D1E43] px-4 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider shadow-xl flex items-center gap-1.5">
-                <span>Bridal · Braids · Wigs · Locs</span>
+              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
+                {resolved[1]?.hasImage && (
+                  <motion.div
+                    initial={reduce ? undefined : { opacity: 0, y: 18 }}
+                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, ease: LUX, delay: 0.28 }}
+                    className="overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-xl bg-[#3D1E43]/30"
+                  >
+                    <img
+                      src={resolved[1].src}
+                      alt={resolved[1].alt}
+                      className="w-full aspect-[4/5] object-cover object-[center_18%]"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </motion.div>
+                )}
+                {resolved[2]?.hasImage && (
+                  <motion.div
+                    initial={reduce ? undefined : { opacity: 0, y: 18 }}
+                    animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, ease: LUX, delay: 0.38 }}
+                    className="overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-xl bg-[#3D1E43]/30"
+                  >
+                    <img
+                      src={resolved[2].src}
+                      alt={resolved[2].alt}
+                      className="w-full aspect-[4/5] object-cover object-[center_20%]"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </motion.div>
+                )}
               </div>
+            </div>
+
+            <div className="mt-4 inline-flex max-w-full bg-white/95 text-[#3D1E43] px-4 py-2 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-xl items-center gap-1.5">
+              <span>Bridal • Braids • Wigs • Locs</span>
             </div>
           </motion.div>
         </div>

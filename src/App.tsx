@@ -14,10 +14,23 @@ import { ScrollProgress } from './components/motion/ScrollProgress';
 import { FilmGrain } from './components/motion/FilmGrain';
 import { BackToTop } from './components/motion/BackToTop';
 
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = React.useState(false);
+  React.useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return isDesktop;
+}
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [selectedBookingService, setSelectedBookingService] = useState<string>('Bridal Hair Styling');
+  const isDesktop = useIsDesktop();
 
   // Handle browser back/forward or simple URL hash sync if useful
   useEffect(() => {
@@ -113,8 +126,8 @@ export default function App() {
         <WhatsAppFloatingButton />
 
         {/* Signature motion layer */}
-        <ScrollProgress />
-        <FilmGrain />
+        {isDesktop && <ScrollProgress />}
+        {isDesktop && <FilmGrain />}
         <BackToTop />
 
         {/* Quick Booking Modal */}
