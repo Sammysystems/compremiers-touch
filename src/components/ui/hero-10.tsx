@@ -165,7 +165,7 @@ export const Hero10: React.FC<Hero10Props> = ({
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="relative w-full h-[560px] sm:h-[620px] lg:h-[700px]"
+            className="relative w-full h-[580px] sm:h-[640px] lg:h-[720px]"
           >
             {resolved[0]?.hasImage && (
               <motion.div
@@ -173,12 +173,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, x: 0, y: 0, rotate: -4 }}
                 transition={{ duration: 0.7, ease: LUX, delay: 0.15 }}
                 whileHover={{ rotate: -5.5, y: -8, scale: 1.01 }}
-                className="absolute left-0 top-[6%] w-[52%] h-[62%] sm:h-[60%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/20"
+                className="absolute left-0 top-[5%] w-[54%] h-[64%] sm:h-[62%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/10"
               >
                 <img
                   src={resolved[0].src}
                   alt={resolved[0].alt}
-                  className="w-full h-full object-contain object-center p-1.5"
+                  className="w-full h-full object-contain object-center"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -191,12 +191,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, x: 0, y: 0, rotate: 4 }}
                 transition={{ duration: 0.7, ease: LUX, delay: 0.25 }}
                 whileHover={{ rotate: 5.5, y: -8, scale: 1.01 }}
-                className="absolute right-0 top-[2%] w-[50%] h-[58%] sm:h-[56%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/20"
+                className="absolute right-0 top-[1%] w-[52%] h-[60%] sm:h-[58%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/10"
               >
                 <img
                   src={resolved[1].src}
                   alt={resolved[1].alt}
-                  className="w-full h-full object-contain object-center p-1.5"
+                  className="w-full h-full object-contain object-center"
                   loading="eager"
                   decoding="async"
                 />
@@ -208,12 +208,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, ease: LUX, delay: 0.35 }}
                 whileHover={{ y: -6, scale: 1.01 }}
-                className="absolute left-[14%] bottom-0 w-[68%] h-[50%] sm:h-[48%] overflow-hidden rounded-2xl border border-[#E5B54F]/35 shadow-2xl bg-[#3D1E43]/20"
+                className="absolute left-[10%] bottom-0 w-[76%] h-[52%] sm:h-[50%] overflow-hidden rounded-2xl border border-[#E5B54F]/35 shadow-2xl bg-[#3D1E43]/10"
               >
                 <img
                   src={resolved[2].src}
                   alt={resolved[2].alt}
-                  className="w-full h-full object-contain object-center p-1.5"
+                  className="w-full h-full object-contain object-center"
                   loading="lazy"
                   decoding="async"
                 />
