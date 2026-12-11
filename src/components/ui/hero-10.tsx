@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import Balancer from 'react-wrap-balancer';
 import { Star, ArrowRight } from 'lucide-react';
@@ -37,7 +37,7 @@ export interface Hero10Props {
 
 export const Hero10: React.FC<Hero10Props> = ({
   id = 'hero-section',
-  eyebrow = "COMPREMIER'S TOUCH · UYO, AKWA IBOM",
+  eyebrow = "COMPREMIER'S TOUCH Â· UYO, AKWA IBOM",
   title = 'Your Hair.',
   highlight = 'Your Signature.',
   description = "At Compremier's Touch, we give you a look that's yours alone, a signature no one else can copy, and the confidence to let it speak first.",
@@ -153,7 +153,7 @@ export const Hero10: React.FC<Hero10Props> = ({
                   ))}
                 </div>
                 <span className="text-white font-semibold">{proof.rating}</span>
-                <span className="text-white/70">·</span>
+                <span className="text-white/70">Â·</span>
                 <span className="text-white/90 font-medium">{proof.count}</span>
                 {proof.note && <span className="text-[11px] text-white/60 w-full sm:w-auto">{proof.note}</span>}
               </div>
@@ -165,7 +165,7 @@ export const Hero10: React.FC<Hero10Props> = ({
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="relative w-full h-[460px] sm:h-[560px] lg:h-[640px]"
+            className="relative w-full h-[560px] sm:h-[620px] lg:h-[700px]"
           >
             {resolved[0]?.hasImage && (
               <motion.div
@@ -173,12 +173,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, x: 0, y: 0, rotate: -4 }}
                 transition={{ duration: 0.7, ease: LUX, delay: 0.15 }}
                 whileHover={{ rotate: -5.5, y: -8, scale: 1.01 }}
-                className="absolute left-0 top-[8%] w-[54%] h-[60%] sm:h-[58%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
+                className="absolute left-0 top-[6%] w-[52%] h-[62%] sm:h-[60%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/20"
               >
                 <img
                   src={resolved[0].src}
                   alt={resolved[0].alt}
-                  className="w-full h-full object-cover object-[center_20%]"
+                  className="w-full h-full object-contain object-center p-1.5"
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -191,12 +191,12 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, x: 0, y: 0, rotate: 4 }}
                 transition={{ duration: 0.7, ease: LUX, delay: 0.25 }}
                 whileHover={{ rotate: 5.5, y: -8, scale: 1.01 }}
-                className="absolute right-0 top-[4%] w-[52%] h-[56%] sm:h-[54%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/30"
+                className="absolute right-0 top-[2%] w-[50%] h-[58%] sm:h-[56%] overflow-hidden rounded-2xl border border-[#E5B54F]/25 shadow-2xl bg-[#3D1E43]/20"
               >
                 <img
                   src={resolved[1].src}
                   alt={resolved[1].alt}
-                  className="w-full h-full object-cover object-[center_18%]"
+                  className="w-full h-full object-contain object-center p-1.5"
                   loading="eager"
                   decoding="async"
                 />
@@ -208,19 +208,19 @@ export const Hero10: React.FC<Hero10Props> = ({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, ease: LUX, delay: 0.35 }}
                 whileHover={{ y: -6, scale: 1.01 }}
-                className="absolute left-[16%] bottom-0 w-[60%] h-[46%] sm:h-[44%] overflow-hidden rounded-2xl border border-[#E5B54F]/35 shadow-2xl bg-[#3D1E43]/30"
+                className="absolute left-[14%] bottom-0 w-[68%] h-[50%] sm:h-[48%] overflow-hidden rounded-2xl border border-[#E5B54F]/35 shadow-2xl bg-[#3D1E43]/20"
               >
                 <img
                   src={resolved[2].src}
                   alt={resolved[2].alt}
-                  className="w-full h-full object-cover object-[center_18%]"
+                  className="w-full h-full object-contain object-center p-1.5"
                   loading="lazy"
                   decoding="async"
                 />
               </motion.div>
             )}
 
-            <div className="absolute bottom-[3%] left-[22%] bg-white/95 text-[#3D1E43] px-5 py-2.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-xl z-30">
+            <div className="absolute bottom-[2%] left-[20%] bg-white/95 text-[#3D1E43] px-5 py-2.5 rounded-full text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] shadow-xl z-30">
               <span>Bridal ? Braids ? Wigs ? Locs</span>
             </div>
           </motion.div>
